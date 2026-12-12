@@ -15,7 +15,7 @@ export type RockLayerHandle = {
 /**
  * SCENE 02 — DISCOVER SIGIRI LABS.
  * The rendered 360° rotation of Sigiriya rock (a pre-rendered video sequence,
- * not real-time 3D geometry). Revealed through the opening Lion Gate, it then
+ * not real-time 3D geometry). It rises into view once the Lion Gate has gone, then
  * rotates with scroll while travelling to the right, as the copy reveals on the left.
  */
 export const SigiriyaRockScene = forwardRef<RockLayerHandle>(function SigiriyaRockScene(_, ref) {
@@ -31,11 +31,11 @@ export const SigiriyaRockScene = forwardRef<RockLayerHandle>(function SigiriyaRo
       const c = copy.current!;
       const lines = c.querySelectorAll("[data-line]");
 
-      // Revealed in the centre, behind the opening gate.
+      // Rises into the centre of the empty stage after the gate has faded away.
       tl.fromTo(
         w,
-        { scale: isMobile ? 0.46 : 0.36, autoAlpha: 0, x: 0, yPercent: isMobile ? 0 : 4 },
-        { scale: isMobile ? 0.85 : 0.58, autoAlpha: 1, yPercent: 0, duration: t.rockReveal.end - t.rockReveal.start, ease: "power1.out" },
+        { scale: isMobile ? 0.7 : 0.5, autoAlpha: 0, x: 0, yPercent: 16 },
+        { scale: isMobile ? 0.85 : 0.62, autoAlpha: 1, yPercent: 0, duration: t.rockReveal.end - t.rockReveal.start, ease: "power2.out" },
         t.rockReveal.start,
       );
       // Rotation is driven frame-by-frame by scroll.
@@ -44,8 +44,8 @@ export const SigiriyaRockScene = forwardRef<RockLayerHandle>(function SigiriyaRo
       tl.to(
         w,
         isMobile
-          ? { y: "-30svh", scale: 1, duration: 0.2, ease: "power2.inOut" }
-          : { x: "19vw", scale: 1, duration: 0.24, ease: "power2.inOut" },
+          ? { y: "-30svh", scale: 1, duration: 0.18, ease: "power2.inOut" }
+          : { x: "19vw", scale: 1, duration: 0.2, ease: "power2.inOut" },
         t.rockRotate.start,
       );
       if (orbit.current) {

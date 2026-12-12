@@ -16,13 +16,16 @@ export const timings = {
     gate: { start: 0.0, end: 0.38 },
     /** Extra outward travel of the separately masked halves after the video's own opening. */
     split: { start: 0.26, end: 0.5 },
-    rockReveal: { start: 0.08, end: 0.46 },
-    rockRotate: { start: 0.44, end: 0.93 },
-    copy: { start: 0.5, end: 0.72 },
+    /** The gate fades away at the end of its opening… */
+    gateExit: { start: 0.4, end: 0.49 },
+    /** …and only then does the rock rise into place (it is never seen through the gap). */
+    rockReveal: { start: 0.49, end: 0.61 },
+    rockRotate: { start: 0.57, end: 0.95 },
+    copy: { start: 0.61, end: 0.79 },
     /* The next scene overlaps the last 0.7vh of this track (~0.15 of its progress): the outro lives there. */
     outro: { start: 0.855, end: 0.96 },
     /** Where the "02 — Discovery" chapter anchor sits within the track. */
-    discoverAnchor: 0.5,
+    discoverAnchor: 0.6,
   },
   identity: {
     length: { desktop: 3.8, mobile: 3.2 },

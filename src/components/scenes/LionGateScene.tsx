@@ -60,8 +60,8 @@ export function LionGateScene() {
 
       // Subtle forward "camera" push as the visitor walks through the gate.
       tl.fromTo(gateWrap.current, { scale: 1 }, { scale: isMobile ? 1.08 : 1.14, duration: t.split.end - 0.12, ease: "power1.in" }, 0.12);
-      // Halves are fully off-screen at this point; hide the layer so it costs nothing.
-      tl.to(gateWrap.current, { autoAlpha: 0, duration: 0.02 }, t.split.end);
+      // The gate fades away as its halves part — the stage is empty before the rock arrives.
+      tl.to(gateWrap.current, { autoAlpha: 0, duration: t.gateExit.end - t.gateExit.start, ease: "power1.in" }, t.gateExit.start);
 
       rock.current?.build(tl, isMobile);
     },
@@ -123,7 +123,7 @@ export function LionGateScene() {
       ]}
       stageClassName="bg-paper"
     >
-      {/* Scene 02 sits behind the gate and is revealed through the opening */}
+      {/* Scene 02 — rises into place once the gate has gone */}
       <SigiriyaRockScene ref={rock} />
 
       {/* Scene 01 — the gate */}
