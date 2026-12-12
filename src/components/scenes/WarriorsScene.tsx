@@ -130,7 +130,7 @@ export function WarriorsScene() {
                 <span data-kw-rule aria-hidden className="mb-3 block h-px origin-left bg-red" />
                 <span className="text-[0.62rem] font-semibold tracking-[0.3em] text-stone">{k.n.toUpperCase()}</span>
                 <span className="line-mask">
-                  <span data-kw className="font-display text-[clamp(1rem,0.6rem+1.6vw,2.2rem)] text-ink">
+                  <span data-kw className="font-display text-[clamp(1rem,0.6rem+1.25vw,1.85rem)] text-ink">
                     {k.word}
                   </span>
                 </span>

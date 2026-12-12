@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
+import { Uncial_Antiqua, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/config/brand";
 import { contact } from "@/config/contact";
@@ -16,10 +16,10 @@ const cormorant = Cormorant_Garamond({
 });
 
 /** Inscription capitals for headlines — letters cut in stone. */
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+const uncial = Uncial_Antiqua({
+  variable: "--font-uncial",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   display: "swap",
 });
 
@@ -83,7 +83,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${brahmi.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${uncial.variable} ${brahmi.variable} ${manrope.variable}`}>
       <body>
         <noscript>
           <style>{`[data-preloader]{display:none!important}.invisible{visibility:visible!important}`}</style>
