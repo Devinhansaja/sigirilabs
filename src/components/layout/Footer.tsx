@@ -25,7 +25,6 @@ export function Footer() {
       {/* Brahmi inscription band, like the lettering on the Mirror Wall */}
       <div className="border-b border-line py-6 text-center">
         <BrahmiMark repeat={3} className="text-[clamp(1.4rem,1rem+2vw,2.8rem)]" />
-        <p className="mt-2 text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-stone">“Sigiri” in Brahmi script</p>
       </div>
       <div className="mx-auto max-w-[96rem] px-6 pb-10 pt-20 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
