@@ -45,6 +45,7 @@ const SCENES = [
   { id: "classroom-02", file: "classroom-02.mp4", curve: "0/0 0.6/0.61 0.75/0.8 0.85/1 1/1" },
   { id: "royal-innovator", file: "royal-innovator.mp4", curve: "0/0 0.9/0.9 0.975/1 1/1" },
   { id: "support-character", file: "support-character.mp4", curve: "0/0 0.9/0.9 0.975/1 1/1" },
+  { id: "warriors", file: "warriors.mp4", curve: "0/0 0.6/0.61 0.78/0.84 0.85/1 1/1" },
 ];
 
 /** Responsive renditions. Desktop keeps the master 1920px resolution. */

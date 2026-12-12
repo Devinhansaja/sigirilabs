@@ -7,6 +7,7 @@ import { SceneProgress } from "@/components/layout/SceneProgress";
 import { LionGateScene } from "@/components/scenes/LionGateScene";
 import { FrescoScene } from "@/components/scenes/FrescoScene";
 import { SummitHotspotScene } from "@/components/scenes/SummitHotspotScene";
+import { WarriorsScene } from "@/components/scenes/WarriorsScene";
 import { RoyalInnovationScene } from "@/components/scenes/RoyalInnovationScene";
 import { SupportScene } from "@/components/scenes/SupportScene";
 import { AgencySections } from "@/components/home/AgencySections";
@@ -33,6 +34,7 @@ export function HomeExperience() {
       <LionGateScene />
       <FrescoScene />
       <SummitHotspotScene />
+      <WarriorsScene />
       <RoyalInnovationScene />
 
       <AgencySections />

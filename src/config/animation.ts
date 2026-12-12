@@ -46,6 +46,15 @@ export const timings = {
     statement: { start: 0.79, end: 0.86 },
     outro: { start: 0.89, end: 0.95 },
   },
+  battle: {
+    length: { desktop: 4.2, mobile: 3.4 },
+    overlap: 0.7,
+    intro: { start: 0.08, end: 0.26 },
+    frames: { start: 0.1, end: 0.8 },
+    copy: { start: 0.27, end: 0.55 },
+    tactics: { start: 0.5, end: 0.7 },
+    outro: { start: 0.8, end: 0.92 },
+  },
   innovation: {
     length: { desktop: 4.0, mobile: 3.2 },
     overlap: 0.7,

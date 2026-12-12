@@ -27,7 +27,8 @@ export type SequenceId =
   | "classroom-01"
   | "classroom-02"
   | "royal-innovator"
-  | "support-character";
+  | "support-character"
+  | "warriors";
 
 export const manifests = manifestIndex as unknown as Record<SequenceId, SequenceManifest>;
 
@@ -44,5 +45,6 @@ export const stills = {
   summit: { src: "/images/5-1600.webp", alt: "Miniature model of the Sigiriya summit palace ruins seen from above" },
   king: { src: "/images/6-1600.webp", alt: "An ancient king seated on a stone throne, working on a laptop" },
   classroom: { src: "/images/7-1600.webp", alt: "An ancient teacher instructing students seated on a stone platform" },
+  battle: { src: "/sequences/warriors/poster-end.webp", alt: "A warrior in red facing armoured soldiers and war elephants on a small battlefield" },
   support: { src: "/images/8-1600.webp", alt: "A friendly guide character wearing a headset, holding a palm-leaf scroll" },
 } as const;

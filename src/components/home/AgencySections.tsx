@@ -14,7 +14,7 @@ export function AgencySections() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">05 / Services</p>
+              <p className="eyebrow">06 / Services</p>
               <h2 id="services-heading" className={h2}>
                 Everything your brand needs <em className="text-maroon">online</em>.
               </h2>

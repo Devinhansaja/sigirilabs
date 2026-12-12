@@ -124,7 +124,7 @@ export function RoyalInnovationScene() {
         id="innovation"
         label="Web development"
         image={stills.king}
-        eyebrow="04 / Web Development"
+        eyebrow="05 / Web Development"
         title={
           <>
             Timeless Craft.
@@ -223,7 +223,7 @@ export function RoyalInnovationScene() {
         <SceneCopy
           ref={copy}
           className="interactive invisible max-w-[40rem] lg:max-w-[40vw]"
-          eyebrow="04 / Web Development"
+          eyebrow="05 / Web Development"
           lines={["Timeless Craft.", <em key="m" className="text-maroon">Modern Websites.</em>]}
           body={<p className="hidden sm:block">{body}</p>}
         >

@@ -246,5 +246,36 @@
     },
     "padding": 4,
     "grade": "0/0 0.9/0.9 0.975/1 1/1"
+  },
+  "warriors": {
+    "id": "warriors",
+    "source": "assets/videos/warriors.mp4",
+    "frameCount": 192,
+    "width": 1280,
+    "height": 720,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/warriors/poster.webp",
+    "posterEnd": "/sequences/warriors/poster-end.webp",
+    "fallbackVideo": "/video/warriors.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/warriors/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/warriors/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/warriors/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.6/0.61 0.78/0.84 0.85/1 1/1"
   }
 }
