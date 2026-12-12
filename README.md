@@ -77,7 +77,7 @@ Environment variables:
 | Variable | Required | Meaning |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | yes, in production | Canonical URL used in metadata, the sitemap and the OG image |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional | International format without `+` (e.g. `94XXXXXXXXX`). Leave it empty and every WhatsApp button stays hidden |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional | Overrides the WhatsApp number in `src/config/contact.ts` (international format without `+`) |
 | `INQUIRY_WEBHOOK_URL` | optional | The contact form POSTs validated JSON here (Formspree, Make, Zapier, your CRM, …) |
 | `INQUIRY_WEBHOOK_SECRET` | optional | Sent as the `x-webhook-secret` header |
 

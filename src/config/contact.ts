@@ -7,7 +7,7 @@
  */
 export const contact = {
   /** International format digits only, e.g. "94771234567". Leave empty to hide WhatsApp actions. */
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94772069661",
   whatsappGreeting: "Hello SIGIRI LABS, I would like to know more about your services.",
   email: "sigirilabs@gmail.com",
   phone: "+94 77 206 9661",

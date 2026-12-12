@@ -5,7 +5,7 @@ import { stills } from "@/config/assets";
 import { contact, whatsappLink } from "@/config/contact";
 
 export const metadata: Metadata = {
-  title: "Contact & Enrollment",
+  title: "Contact",
   description: "Start a project with SIGIRI LABS — social media handling, video editing, Meta ads and web development.",
   alternates: { canonical: "/contact" },
 };
