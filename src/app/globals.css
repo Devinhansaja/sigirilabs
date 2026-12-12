@@ -18,7 +18,7 @@
   --color-line: #e2e2e2;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-inscription: var(--font-almendra), "Almendra SC", Georgia, serif;
+  --font-inscription: var(--font-cinzel), "Cinzel", "Trajan Pro", Georgia, serif;
   --font-brahmi: var(--font-brahmi), "Noto Sans Brahmi", sans-serif;
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
@@ -74,18 +74,17 @@ html.lenis body {
 
 @layer components {
 /* ───────────────────────── Typography helpers ───────────────────────── */
-/* Headlines: medieval book capitals, like an ancient hand-lettered manuscript. */
+/* Headlines: inscription capitals, like letters cut into the rock. */
 .font-display {
   font-family: var(--font-inscription);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.04;
-  /* Almendra SC at its natural size matches the footprint the layout was
-     designed around (its x-height metric is tiny, so font-size-adjust would
-     blow it up ~1.8x). */
-  font-size-adjust: none;
+  /* Cinzel's capitals are much wider than the Garamond the layout was sized for:
+     scale it so headlines keep the same footprint. */
+  font-size-adjust: 0.35;
 }
-/* The display face has no italic — accent words stay upright, in fresco red. */
+/* Cinzel has no italic — accent words stay upright, in fresco red. */
 .font-display em,
 .font-display i {
   font-style: normal;
