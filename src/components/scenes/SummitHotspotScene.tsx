@@ -313,30 +313,30 @@ export function SummitHotspotScene() {
           <div
             ref={panel}
             aria-live="polite"
-            className={`interactive absolute bottom-[5svh] left-4 right-4 transition-all duration-700 ease-[var(--ease-cinema)] lg:bottom-auto lg:top-[38%] lg:w-[22rem] ${
+            className={`interactive absolute bottom-[calc(3svh+3.25rem)] left-4 right-4 transition-all duration-700 ease-[var(--ease-cinema)] lg:bottom-auto lg:top-[38%] lg:w-[22rem] ${
               current && phase === "hotspots" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
             } ${current?.side === "left" ? "lg:left-[4vw] lg:right-auto" : "lg:left-auto lg:right-[9vw]"}`}
           >
             {current && (
-              <div className="border border-line bg-paper/92 p-6 shadow-[0_30px_60px_-30px_rgba(28,28,28,.25)] backdrop-blur-md lg:p-7">
+              <div className="border border-line bg-paper/92 p-4 shadow-[0_30px_60px_-30px_rgba(28,28,28,.25)] backdrop-blur-md sm:p-6 lg:p-7">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-display text-5xl leading-none text-gold" key={current.number}>
+                  <span className="font-display text-3xl leading-none text-gold lg:text-5xl" key={current.number}>
                     {current.number}
                   </span>
                   <span className="text-[0.62rem] font-semibold tracking-[0.28em] text-stone">
                     {String(active + 1).padStart(2, "0")} / {String(hotspots.length).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-3xl leading-tight">{current.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone">{current.body}</p>
-                <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-gold-deep">{current.area}</p>
+                <h3 className="mt-2 font-display text-2xl leading-tight lg:mt-4 lg:text-3xl">{current.title}</h3>
+                <p className="mt-2 text-[0.85rem] leading-snug text-stone lg:mt-3 lg:text-sm lg:leading-relaxed">{current.body}</p>
+                <p className="mt-3 hidden text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-gold-deep sm:block lg:mt-4">{current.area}</p>
               </div>
             )}
           </div>
 
           {/* Mobile: stacked, touch-friendly hotspot tabs */}
           <div
-            className={`interactive absolute inset-x-4 bottom-[calc(5svh+12.5rem)] flex justify-center gap-2 transition-opacity duration-500 lg:hidden ${
+            className={`interactive absolute inset-x-4 bottom-[3svh] flex justify-center gap-2 transition-opacity duration-500 lg:hidden ${
               phase === "hotspots" || phase === "overview" ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
             role="group"
@@ -360,7 +360,7 @@ export function SummitHotspotScene() {
 
           {/* Overview caption */}
           <p
-            className={`absolute bottom-[6svh] left-1/2 -translate-x-1/2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-stone transition-opacity duration-700 ${
+            className={`absolute bottom-[calc(3svh+3.75rem)] left-1/2 -translate-x-1/2 whitespace-nowrap text-center lg:bottom-[6svh] text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-stone transition-opacity duration-700 ${
               phase === "overview" ? "opacity-100" : "opacity-0"
             }`}
           >

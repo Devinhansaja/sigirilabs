@@ -107,7 +107,7 @@ export function FrescoScene() {
     >
       <div className="absolute inset-0 hidden grain opacity-60 lg:block" aria-hidden />
       <div
-        className="blend absolute left-1/2 top-[calc(var(--nav-h)+28vw)] aspect-video w-[100vw] -translate-x-1/2 -translate-y-1/2 lg:left-[29vw] lg:top-1/2 lg:w-[62vw]"
+        className="m-shrink blend absolute left-1/2 top-[calc(var(--nav-h)+28vw)] aspect-video w-[100vw] -translate-x-1/2 -translate-y-1/2 lg:left-[29vw] lg:top-1/2 lg:w-[62vw]"
         style={{ perspective: 1200 }}
       >
       <div ref={wall} className="invisible absolute inset-0">
@@ -135,7 +135,7 @@ export function FrescoScene() {
                 <span data-kw-rule aria-hidden className="mb-3 block h-px origin-left bg-gold" />
                 <span className="text-[0.62rem] font-semibold tracking-[0.3em] text-stone">{k.n.toUpperCase()}</span>
                 <span className="line-mask">
-                  <span data-kw className="font-display text-[clamp(1.4rem,1rem+1.2vw,2.2rem)] text-ink">
+                  <span data-kw className="font-display text-[clamp(1rem,0.6rem+1.6vw,2.2rem)] text-ink">
                     {k.word}
                   </span>
                 </span>

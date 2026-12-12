@@ -24,7 +24,7 @@ export const SceneCopy = forwardRef<HTMLDivElement, Props>(function SceneCopy(
   ref,
 ) {
   return (
-    <div ref={ref} className={`${align === "center" ? "text-center" : ""} ${className ?? ""}`}>
+    <div ref={ref} className={`scene-copy ${align === "center" ? "text-center" : ""} ${className ?? ""}`}>
       <p data-eyebrow className="eyebrow mb-6">
         {eyebrow}
       </p>

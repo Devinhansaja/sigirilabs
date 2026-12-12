@@ -152,7 +152,7 @@ export function RoyalInnovationScene() {
       overlap={t.overlap}
       anchors={[{ id: "innovation", at: 0.14 }]}
     >
-      <div className="blend absolute left-1/2 top-[26%] aspect-video w-[120vw] -translate-x-1/2 -translate-y-1/2 lg:left-[69vw] lg:top-1/2 lg:w-[60vw]">
+      <div className="m-shrink blend absolute left-1/2 top-[26%] aspect-video w-[120vw] -translate-x-1/2 -translate-y-1/2 lg:left-[69vw] lg:top-1/2 lg:w-[60vw]">
       <div ref={king} className="invisible absolute inset-0">
         <ScrollSequence
           ref={seq}

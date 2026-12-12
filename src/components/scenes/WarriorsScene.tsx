@@ -110,7 +110,7 @@ export function WarriorsScene() {
       overlap={t.overlap}
       anchors={[{ id: "battle", at: 0.16 }]}
     >
-      <div className="blend absolute left-1/2 top-[calc(var(--nav-h)+29vw)] aspect-video w-[112vw] -translate-x-1/2 -translate-y-1/2 lg:left-[70vw] lg:top-[54%] lg:w-[54vw]">
+      <div className="m-shrink blend absolute left-1/2 top-[calc(var(--nav-h)+29vw)] aspect-video w-[112vw] -translate-x-1/2 -translate-y-1/2 lg:left-[70vw] lg:top-[54%] lg:w-[54vw]">
         <div ref={field} className="invisible absolute inset-0">
           <ScrollSequence
             ref={seq}
@@ -130,7 +130,7 @@ export function WarriorsScene() {
                 <span data-kw-rule aria-hidden className="mb-3 block h-px origin-left bg-red" />
                 <span className="text-[0.62rem] font-semibold tracking-[0.3em] text-stone">{k.n.toUpperCase()}</span>
                 <span className="line-mask">
-                  <span data-kw className="font-display text-[clamp(1.4rem,1rem+1.2vw,2.2rem)] text-ink">
+                  <span data-kw className="font-display text-[clamp(1rem,0.6rem+1.6vw,2.2rem)] text-ink">
                     {k.word}
                   </span>
                 </span>
