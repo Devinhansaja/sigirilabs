@@ -1,26 +1,317 @@
 @import "tailwindcss";
 
+/* ───────────────────────── SIGIRI LABS design tokens ───────────────────────── */
+@theme {
+  --color-paper: #ffffff;
+  --color-ivory: #f8f5ef;
+  --color-ink: #1c1c1c;
+  --color-stone: #77736d;
+  --color-gold: #b88c51;
+  --color-gold-deep: #8f6a38; /* AA-contrast gold for small text on white */
+  --color-terracotta: #a65332;
+  --color-forest: #344c3a;
+  --color-sand: #d4b898;
+  --color-maroon: #692b27;
+  --color-line: #e8e1d5;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --nav-h: 72px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+/* Visible, brand-consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+/* ───────────────────────── Typography helpers ───────────────────────── */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.lede {
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--color-stone);
+}
+
+/* Line reveal: an overflow mask around each headline line */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* ───────────────────────── Buttons ───────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.4s var(--ease-cinema),
+    color 0.4s var(--ease-cinema),
+    border-color 0.4s var(--ease-cinema);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-primary:hover {
+  background: var(--color-maroon);
+}
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  color: var(--color-maroon);
+}
+.btn .arrow {
+  transition: transform 0.4s var(--ease-cinema);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-cinema);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+}
+
+/* ───────────────────────── Cinematic stage ───────────────────────── */
+.scene {
+  position: relative;
+}
+.scene-track {
+  --track-h: calc(var(--len-m) * 100vh);
+  height: var(--track-h);
+}
+@media (min-width: 1024px) {
+  .scene-track {
+    --track-h: calc(var(--len-d) * 100vh);
+  }
+}
+/* Pull the track up so this stage pins `--overlap` viewports before the previous one releases. */
+.scene-overlap {
+  margin-top: calc((var(--overlap) + 1) * -100vh);
+}
+.scene-stage {
+  /* White backdrops of the rendered sequences become transparent, so overlapping
+     scenes and textures never reveal a rectangular frame. */
+  mix-blend-mode: multiply;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scene-stage .interactive {
+  pointer-events: auto;
+}
+
+/* Visual layers inside a stage blend with what is beneath them (textures, blueprint lines, particles). */
+.blend {
+  mix-blend-mode: multiply;
+}
+
+/* Soft feathered edges so no rectangular frame border is ever visible */
+.feather {
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%);
+}
+.feather-strong {
+  -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 58%, transparent 100%);
+}
+.feather-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+/* Subtle stone grain used behind editorial typography */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Heritage line pattern (lotus-step motif built from fine strokes) */
+.heritage-rule {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cg fill='none' stroke='%23B88C51' stroke-width='.8'%3E%3Cpath d='M0 7h14l4-5h20l4 5h14'/%3E%3Cpath d='M18 12l10-9 10 9'/%3E%3Ccircle cx='28' cy='10' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.7;
+}
+
+/* Hotspot pulse */
+@keyframes hotspot-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+.hotspot-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+  animation: hotspot-pulse 2.4s var(--ease-cinema) infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue-line {
+  animation: scroll-cue 2.2s var(--ease-cinema) infinite;
+}
+
+@layer components {
+/* Forms */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+  padding: 0.85rem 0 0.7rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+}
+.field:focus-visible {
+  outline: none;
+  box-shadow: 0 1px 0 0 var(--color-gold);
+}
+.field[aria-invalid="true"] {
+  border-bottom-color: var(--color-terracotta);
+}
+
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
 }

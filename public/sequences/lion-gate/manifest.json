@@ -1,0 +1,31 @@
+{
+  "id": "lion-gate",
+  "source": "assets/videos/lion-gate.mp4",
+  "frameCount": 192,
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "frameRate": 24,
+  "poster": "/sequences/lion-gate/poster.webp",
+  "posterEnd": "/sequences/lion-gate/poster-end.webp",
+  "fallbackVideo": "/video/lion-gate.mp4",
+  "sequences": {
+    "desktop": {
+      "path": "/sequences/lion-gate/desktop/frame_{index}.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "tablet": {
+      "path": "/sequences/lion-gate/tablet/frame_{index}.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "path": "/sequences/lion-gate/mobile/frame_{index}.webp",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "padding": 4,
+  "grade": "0/0 0.9/0.9 0.975/1 1/1"
+}

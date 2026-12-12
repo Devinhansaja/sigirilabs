@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIGIRI LABS — cinematic website
 
-## Getting Started
+A scroll-driven, scrubbed website (scrolling down plays a scene forward; scrolling up plays it backward) for SIGIRI LABS. It is built with Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, GSAP + ScrollTrigger, Lenis, canvas-rendered WebP image sequences, Framer Motion for secondary UI, and a small React Three Fiber particle layer.
 
-First, run the development server:
+---
+
+## 1. Install
+
+Requirements: **Node 20+**, **npm**, and **FFmpeg** on `PATH` (FFmpeg is only needed to regenerate the assets).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd sigiri-labs
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. Asset preparation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The source clips live in `assets/` and are never modified:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+assets/videos/  lion-gate, sigiriya-rotation, frescoes, summit,
+                classroom-01, classroom-02, royal-innovator, support-character (.mp4)
+assets/images/  1, 2, 3, 4, 5, 6, 7, 8 (.jpg.webp)
+assets/brand/   logo files
+```
 
-## Learn More
+Generate everything the site serves:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run assets                      # all scenes, all sizes (skips existing output)
+npm run assets -- --force           # rebuild everything
+npm run assets -- lion-gate summit  # only some scenes
+npm run assets -- --sizes=mobile    # only one size
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The script writes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Output | Purpose |
+|---|---|
+| `public/sequences/<scene>/{desktop,tablet,mobile}/frame_0001.webp …` | Scroll-scrubbed frames at 1920 / 1280 / 960 px wide |
+| `public/sequences/<scene>/manifest.json` | Frame count, sizes and dimensions for each sequence |
+| `public/sequences/<scene>/poster.webp`, `poster-end.webp` | Static first and last frames (reduced motion, loading, errors) |
+| `public/video/<scene>.mp4` | 1280 px MP4 with a keyframe every 6 frames; seek-based fallback if frames fail to load |
+| `public/images/<n>-1600.webp`, `-800.webp` | Still images |
+| `public/og-image.jpg` | 1200×630 social preview |
+| `src/config/asset-manifest.generated.json` | The manifest the app imports |
 
-## Deploy on Vercel
+Each scene gets a highlight-only `curves` grade that lifts the grey studio backdrop to pure white. The scene stages use `mix-blend-mode: multiply`, so these white backgrounds disappear into the page. If you replace a clip, re-run the script and check the edges. Adjust the curve for that scene in `scripts/prepare-assets.mjs` if needed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Total output is about **300 MB** of frames plus **20 MB** of video. Visitors only download the size tier that fits their screen, and frames are loaded on demand near the current scroll position.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 3. Development
+
+```bash
+npm run dev        # http://localhost:3000
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+```
+
+## 4. Build
+
+```bash
+npm run build
+npm start
+```
+
+All pages are statically generated (courses and lecturers through `generateStaticParams`). Only `/api/inquiry` is dynamic.
+
+## 5. Deployment
+
+Any Node host that runs Next.js works (Vercel, Netlify, a Node server, or a container). Commit or upload `public/sequences` and `public/video`, or generate them in CI with `npm run assets`.
+
+Environment variables:
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | yes, in production | Canonical URL used in metadata, the sitemap and the OG image |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | optional | International format without `+` (e.g. `94XXXXXXXXX`). Leave it empty and every WhatsApp button stays hidden |
+| `INQUIRY_WEBHOOK_URL` | optional | The contact form POSTs validated JSON here (Formspree, Make, Zapier, your CRM, …) |
+| `INQUIRY_WEBHOOK_SECRET` | optional | Sent as the `x-webhook-secret` header |
+
+When `INQUIRY_WEBHOOK_URL` is not set, the form **does not pretend to succeed**. It tells the visitor that online enquiries are not connected yet.
+
+`next.config.ts` serves `/sequences`, `/video`, `/images` and `/brand` with `Cache-Control: public, max-age=31536000, immutable`. If you change a frame, rename its folder or purge the CDN.
+
+## 6. Editing content
+
+| File | What it controls |
+|---|---|
+| `src/config/brand.ts` | Name, taglines, navigation |
+| `src/config/contact.ts` | Email, phone, address, socials, WhatsApp, enquiry interests (all empty until confirmed) |
+| `src/config/courses.ts` | Courses and categories (**demo data**: fees, durations and schedules are "To be confirmed") |
+| `src/config/lecturers.ts` | Lecturers (**demo placeholders**: excluded from the sitemap and marked noindex) |
+| `src/config/hotspots.ts` | The 6 summit hotspots: copy plus their positions at key frames |
+| `src/config/animation.ts` | Scroll length of each scene and its phase timings (0–1 of the scene's scroll) |
+| `src/config/scenes.ts` | Chapter labels in the side progress indicator |
+| `src/app/privacy`, `src/app/terms` | Placeholder legal pages. Replace them with reviewed text |
+
+### Portfolio (`src/config/portfolio.ts`)
+
+The `/work` pages (Overview, Meta Ads, Websites, Recordings) read everything from this one file:
+
+- **Meta ads:** put the creative in `public/portfolio/ads/` and set `media` to `{ type: "image", src: "/portfolio/ads/file.webp", alt: "…" }` or `{ type: "video", src: "/portfolio/ads/file.mp4", alt: "…" }`. Set `aspect` to `1:1`, `4:5`, `9:16` or `16:9`. Only fill `results` with figures you can show from Ads Manager.
+- **Websites:** put a screenshot (16:10, about 1600 px wide) in `public/portfolio/websites/` and fill in `url`, `services` and `stack`.
+- **Recordings:** use `{ type: "youtube", id: "VIDEO_ID" }` for a public or unlisted YouTube video. The player only loads after a click, from youtube-nocookie.com. You can also use `{ type: "file", src: "/portfolio/recordings/file.mp4" }`, or `{ type: "students" }` for a session shared only with enrolled students (no player is shown).
+
+Set `isDemo: false` on a course or lecturer once its details are real. That removes the demo notices and enables its structured data and indexing.
+
+## 7. Architecture notes
+
+- **Scenes** (`src/components/scenes/`): Lion Gate → Sigiriya rock (one shared track), Fresco, Summit hotspots, Royal Innovator, Academy, Support/Contact.
+- **Pinning** uses CSS `position: sticky` stages inside tall tracks, not ScrollTrigger pin-spacers. Consecutive scenes overlap by `0.7 × 100vh`, so one scene fades out while the next fades in. Each scene's timeline is normalized to 0–1 and scrubbed by ScrollTrigger (`scrub: true`), so everything reverses on scroll-up.
+- **`ScrollSequence`** draws frames to a canvas (DPR capped at 2). It loads frames coarse-to-fine around the current frame, draws the nearest loaded frame while others arrive, frees memory when off-screen, and falls back to MP4 seeking and then to a poster.
+- **Mobile**: separate layouts and timings through `gsap.matchMedia`, smaller frame tiers, no particle layer.
+- **Reduced motion** (`prefers-reduced-motion`): Lenis is off and every scene renders a static poster layout with all of its content.
+
+## 8. Honest limitations
+
+- The clips are **AI-generated video**. There is some camera drift and inconsistency:
+  - Lion Gate frames 145–191 are unused because the camera drifts.
+  - The two classroom clips have different casts, so they are joined with a deliberate cut, not a morph.
+- **No real 3D geometry.** The rock "rotation", king and fresco are pre-rendered video frames. The only real-time WebGL is the gold-dust particle field in the Summit scene (desktop only).
+- Lecturers, course fees, schedules, accreditation and contact details are **placeholders**. Nothing on the site claims otherwise.
+- The reduced-motion layout was built and type-checked but has not been reviewed visually in a browser that emulates the setting. Check it once with your OS "reduce motion" option turned on.

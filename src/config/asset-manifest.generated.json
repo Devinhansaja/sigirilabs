@@ -1,0 +1,250 @@
+{
+  "lion-gate": {
+    "id": "lion-gate",
+    "source": "assets/videos/lion-gate.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/lion-gate/poster.webp",
+    "posterEnd": "/sequences/lion-gate/poster-end.webp",
+    "fallbackVideo": "/video/lion-gate.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/lion-gate/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/lion-gate/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/lion-gate/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.9/0.9 0.975/1 1/1"
+  },
+  "sigiriya-rotation": {
+    "id": "sigiriya-rotation",
+    "source": "assets/videos/sigiriya-rotation.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/sigiriya-rotation/poster.webp",
+    "posterEnd": "/sequences/sigiriya-rotation/poster-end.webp",
+    "fallbackVideo": "/video/sigiriya-rotation.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/sigiriya-rotation/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/sigiriya-rotation/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/sigiriya-rotation/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.6/0.61 0.8/0.86 0.875/1 1/1"
+  },
+  "frescoes": {
+    "id": "frescoes",
+    "source": "assets/videos/frescoes.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/frescoes/poster.webp",
+    "posterEnd": "/sequences/frescoes/poster-end.webp",
+    "fallbackVideo": "/video/frescoes.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/frescoes/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/frescoes/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/frescoes/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.6/0.61 0.76/0.81 0.875/1 1/1"
+  },
+  "summit": {
+    "id": "summit",
+    "source": "assets/videos/summit.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/summit/poster.webp",
+    "posterEnd": "/sequences/summit/poster-end.webp",
+    "fallbackVideo": "/video/summit.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/summit/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/summit/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/summit/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.85/0.86 0.955/1 1/1"
+  },
+  "classroom-01": {
+    "id": "classroom-01",
+    "source": "assets/videos/classroom-01.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/classroom-01/poster.webp",
+    "posterEnd": "/sequences/classroom-01/poster-end.webp",
+    "fallbackVideo": "/video/classroom-01.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/classroom-01/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/classroom-01/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/classroom-01/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.6/0.61 0.8/0.86 0.9/1 1/1"
+  },
+  "classroom-02": {
+    "id": "classroom-02",
+    "source": "assets/videos/classroom-02.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/classroom-02/poster.webp",
+    "posterEnd": "/sequences/classroom-02/poster-end.webp",
+    "fallbackVideo": "/video/classroom-02.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/classroom-02/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/classroom-02/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/classroom-02/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.6/0.61 0.75/0.8 0.85/1 1/1"
+  },
+  "royal-innovator": {
+    "id": "royal-innovator",
+    "source": "assets/videos/royal-innovator.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/royal-innovator/poster.webp",
+    "posterEnd": "/sequences/royal-innovator/poster-end.webp",
+    "fallbackVideo": "/video/royal-innovator.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/royal-innovator/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/royal-innovator/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/royal-innovator/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.9/0.9 0.975/1 1/1"
+  },
+  "support-character": {
+    "id": "support-character",
+    "source": "assets/videos/support-character.mp4",
+    "frameCount": 192,
+    "width": 1920,
+    "height": 1080,
+    "duration": 8,
+    "frameRate": 24,
+    "poster": "/sequences/support-character/poster.webp",
+    "posterEnd": "/sequences/support-character/poster-end.webp",
+    "fallbackVideo": "/video/support-character.mp4",
+    "sequences": {
+      "desktop": {
+        "path": "/sequences/support-character/desktop/frame_{index}.webp",
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "path": "/sequences/support-character/tablet/frame_{index}.webp",
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": {
+        "path": "/sequences/support-character/mobile/frame_{index}.webp",
+        "width": 960,
+        "height": 540
+      }
+    },
+    "padding": 4,
+    "grade": "0/0 0.9/0.9 0.975/1 1/1"
+  }
+}

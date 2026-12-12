@@ -1,0 +1,31 @@
+{
+  "id": "summit",
+  "source": "assets/videos/summit.mp4",
+  "frameCount": 192,
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "frameRate": 24,
+  "poster": "/sequences/summit/poster.webp",
+  "posterEnd": "/sequences/summit/poster-end.webp",
+  "fallbackVideo": "/video/summit.mp4",
+  "sequences": {
+    "desktop": {
+      "path": "/sequences/summit/desktop/frame_{index}.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "tablet": {
+      "path": "/sequences/summit/tablet/frame_{index}.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "path": "/sequences/summit/mobile/frame_{index}.webp",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "padding": 4,
+  "grade": "0/0 0.85/0.86 0.955/1 1/1"
+}

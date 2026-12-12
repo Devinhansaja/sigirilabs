@@ -1,0 +1,31 @@
+{
+  "id": "classroom-02",
+  "source": "assets/videos/classroom-02.mp4",
+  "frameCount": 192,
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "frameRate": 24,
+  "poster": "/sequences/classroom-02/poster.webp",
+  "posterEnd": "/sequences/classroom-02/poster-end.webp",
+  "fallbackVideo": "/video/classroom-02.mp4",
+  "sequences": {
+    "desktop": {
+      "path": "/sequences/classroom-02/desktop/frame_{index}.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "tablet": {
+      "path": "/sequences/classroom-02/tablet/frame_{index}.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "path": "/sequences/classroom-02/mobile/frame_{index}.webp",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "padding": 4,
+  "grade": "0/0 0.6/0.61 0.75/0.8 0.85/1 1/1"
+}

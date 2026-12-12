@@ -1,0 +1,31 @@
+{
+  "id": "royal-innovator",
+  "source": "assets/videos/royal-innovator.mp4",
+  "frameCount": 192,
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "frameRate": 24,
+  "poster": "/sequences/royal-innovator/poster.webp",
+  "posterEnd": "/sequences/royal-innovator/poster-end.webp",
+  "fallbackVideo": "/video/royal-innovator.mp4",
+  "sequences": {
+    "desktop": {
+      "path": "/sequences/royal-innovator/desktop/frame_{index}.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "tablet": {
+      "path": "/sequences/royal-innovator/tablet/frame_{index}.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "path": "/sequences/royal-innovator/mobile/frame_{index}.webp",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "padding": 4,
+  "grade": "0/0 0.9/0.9 0.975/1 1/1"
+}

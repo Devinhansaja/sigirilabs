@@ -1,0 +1,31 @@
+{
+  "id": "support-character",
+  "source": "assets/videos/support-character.mp4",
+  "frameCount": 192,
+  "width": 1920,
+  "height": 1080,
+  "duration": 8,
+  "frameRate": 24,
+  "poster": "/sequences/support-character/poster.webp",
+  "posterEnd": "/sequences/support-character/poster-end.webp",
+  "fallbackVideo": "/video/support-character.mp4",
+  "sequences": {
+    "desktop": {
+      "path": "/sequences/support-character/desktop/frame_{index}.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "tablet": {
+      "path": "/sequences/support-character/tablet/frame_{index}.webp",
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "path": "/sequences/support-character/mobile/frame_{index}.webp",
+      "width": 960,
+      "height": 540
+    }
+  },
+  "padding": 4,
+  "grade": "0/0 0.9/0.9 0.975/1 1/1"
+}

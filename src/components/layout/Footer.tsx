@@ -1,0 +1,166 @@
+"use client";
+
+import Link from "next/link";
+import { brand } from "@/config/brand";
+import { contact, whatsappLink } from "@/config/contact";
+import { courses } from "@/config/courses";
+import { lecturers } from "@/config/lecturers";
+import { useEngine } from "@/components/engine/AnimationEngine";
+import { Wordmark } from "./Wordmark";
+
+export function Footer() {
+  const { scrollTo } = useEngine();
+  const wa = whatsappLink();
+  const year = 2026;
+
+  const col = "text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold-deep";
+  const link = "link-underline text-sm text-ink";
+
+  return (
+    <footer className="relative z-10 bg-ivory">
+      <div className="heritage-rule" aria-hidden />
+      <div className="mx-auto max-w-[96rem] px-6 pb-10 pt-20 lg:px-10">
+        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          <div>
+            <Wordmark className="h-8" />
+            <p className="mt-6 font-display text-3xl italic text-stone">{brand.tagline}</p>
+            {(contact.email || contact.phone || contact.address) && (
+              <address className="mt-6 space-y-1 text-sm not-italic text-stone">
+                {contact.email && (
+                  <a href={`mailto:${contact.email}`} className="link-underline block">
+                    {contact.email}
+                  </a>
+                )}
+                {contact.phone && (
+                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="link-underline block">
+                    {contact.phone}
+                  </a>
+                )}
+                {contact.address && <span className="block">{contact.address}</span>}
+              </address>
+            )}
+          </div>
+
+          <nav aria-label="Quick links">
+            <h2 className={col}>Quick Links</h2>
+            <ul className="mt-5 space-y-2.5">
+              {[
+                ["Home", "/"],
+                ["About", "/about"],
+                ["Our Work", "/work"],
+                ["Meta Ads", "/work/meta-ads"],
+                ["Websites", "/work/websites"],
+                ["Recordings", "/work/recordings"],
+                ["Technology", "/technology"],
+                ["Contact", "/contact"],
+              ].map(([l, h]) => (
+                <li key={h}>
+                  <Link href={h} className={link}>
+                    {l}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Courses">
+            <h2 className={col}>Courses</h2>
+            <ul className="mt-5 space-y-2.5">
+              {courses.slice(0, 4).map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/courses/${c.slug}`} className={link}>
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/courses" className={`${link} text-maroon`}>
+                  All courses →
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Lecturer profiles">
+            <h2 className={col}>Lecturer Profiles</h2>
+            <ul className="mt-5 space-y-2.5">
+              {lecturers.slice(0, 4).map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/lecturers/${l.slug}`} className={link}>
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/lecturers" className={`${link} text-maroon`}>
+                  All lecturers →
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className={col}>Contact</h2>
+            <ul className="mt-5 space-y-2.5">
+              <li>
+                <Link href="/contact" className={link}>
+                  Send an inquiry
+                </Link>
+              </li>
+              {wa && (
+                <li>
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className={link}>
+                    WhatsApp
+                  </a>
+                </li>
+              )}
+            </ul>
+            {contact.social.length > 0 && (
+              <>
+                <h2 className={`${col} mt-8`}>Follow</h2>
+                <ul className="mt-4 flex flex-wrap gap-4">
+                  {contact.social.map((s) => (
+                    <li key={s.href}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-20 flex flex-col-reverse items-start justify-between gap-6 border-t border-line pt-8 text-xs text-stone sm:flex-row sm:items-center">
+          <p>
+            © {year} {brand.name}. All rights reserved.
+          </p>
+          <ul className="flex gap-6">
+            <li>
+              <Link href="/privacy" className="link-underline">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="link-underline">
+                Terms and Conditions
+              </Link>
+            </li>
+          </ul>
+          <button
+            type="button"
+            onClick={() => scrollTo(0)}
+            className="group inline-flex items-center gap-3 text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-ink"
+          >
+            Back to top
+            <span aria-hidden className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-gold">
+              <span className="transition-transform duration-500 group-hover:-translate-y-8">↑</span>
+              <span className="absolute translate-y-8 transition-transform duration-500 group-hover:translate-y-0">↑</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}
