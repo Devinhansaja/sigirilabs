@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Uncial_Antiqua, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
+import { Almendra_SC, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/config/brand";
 import { contact } from "@/config/contact";
@@ -16,8 +16,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 /** Inscription capitals for headlines — letters cut in stone. */
-const uncial = Uncial_Antiqua({
-  variable: "--font-uncial",
+const almendra = Almendra_SC({
+  variable: "--font-almendra",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -83,7 +83,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${uncial.variable} ${brahmi.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${almendra.variable} ${brahmi.variable} ${manrope.variable}`}>
       <body>
         <noscript>
           <style>{`[data-preloader]{display:none!important}.invisible{visibility:visible!important}`}</style>

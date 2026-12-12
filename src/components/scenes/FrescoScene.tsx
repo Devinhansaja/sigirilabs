@@ -135,7 +135,7 @@ export function FrescoScene() {
                 <span data-kw-rule aria-hidden className="mb-3 block h-px origin-left bg-gold" />
                 <span className="text-[0.62rem] font-semibold tracking-[0.3em] text-stone">{k.n.toUpperCase()}</span>
                 <span className="line-mask">
-                  <span data-kw className="font-display text-[clamp(1rem,0.6rem+1.25vw,1.85rem)] text-ink">
+                  <span data-kw className="font-display text-[clamp(0.95rem,0.5rem+1.15vw,1.6rem)] text-ink">
                     {k.word}
                   </span>
                 </span>

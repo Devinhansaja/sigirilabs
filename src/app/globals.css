@@ -18,7 +18,7 @@
   --color-line: #e2e2e2;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-inscription: var(--font-uncial), "Uncial Antiqua", Georgia, serif;
+  --font-inscription: var(--font-almendra), "Almendra SC", Georgia, serif;
   --font-brahmi: var(--font-brahmi), "Noto Sans Brahmi", sans-serif;
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
@@ -74,15 +74,16 @@ html.lenis body {
 
 @layer components {
 /* ───────────────────────── Typography helpers ───────────────────────── */
-/* Headlines: uncial letterforms, like an ancient hand-lettered manuscript. */
+/* Headlines: medieval book capitals, like an ancient hand-lettered manuscript. */
 .font-display {
   font-family: var(--font-inscription);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.04;
-  /* Uncial letters are much wider than the Garamond the layout was sized for:
-     scale it so headlines keep the same footprint. */
-  font-size-adjust: 0.35;
+  /* Almendra SC at its natural size matches the footprint the layout was
+     designed around (its x-height metric is tiny, so font-size-adjust would
+     blow it up ~1.8x). */
+  font-size-adjust: none;
 }
 /* The display face has no italic — accent words stay upright, in fresco red. */
 .font-display em,
