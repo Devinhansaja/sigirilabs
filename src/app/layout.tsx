@@ -4,6 +4,7 @@ import "./globals.css";
 import { brand } from "@/config/brand";
 import { contact } from "@/config/contact";
 import { AnimationEngine } from "@/components/engine/AnimationEngine";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Navigation />
             <main id="main">{children}</main>
             <Footer />
+            <PageTransition />
           </div>
         </AnimationEngine>
       </body>
