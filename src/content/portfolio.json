@@ -1,0 +1,196 @@
+{
+  "showreel": null,
+  "socialProjects": [
+    {
+      "slug": "sample-restaurant",
+      "client": "Sample client",
+      "industry": "Restaurant",
+      "platforms": [
+        "Facebook",
+        "Instagram"
+      ],
+      "summary": "Placeholder — replace with a page you manage: what you post, how often, and the look you built for them.",
+      "posts": [],
+      "url": "",
+      "results": [],
+      "isDemo": true
+    },
+    {
+      "slug": "sample-retail",
+      "client": "Sample client",
+      "industry": "Retail",
+      "platforms": [
+        "Instagram",
+        "TikTok"
+      ],
+      "summary": "Placeholder — add post images to /public/portfolio/social and list them in `posts`.",
+      "posts": [],
+      "url": "",
+      "results": [],
+      "isDemo": true
+    }
+  ],
+  "videoWorks": [
+    {
+      "slug": "sample-reel",
+      "title": "Product reel",
+      "client": "Sample client",
+      "kind": "Reel",
+      "aspect": "9:16",
+      "source": null,
+      "summary": "Placeholder — add a YouTube id or an .mp4 in /public/portfolio/videos.",
+      "isDemo": true
+    },
+    {
+      "slug": "sample-ad-video",
+      "title": "Ad video",
+      "client": "Sample client",
+      "kind": "Ad video",
+      "aspect": "9:16",
+      "source": null,
+      "summary": "Placeholder ad edit.",
+      "isDemo": true
+    },
+    {
+      "slug": "sample-youtube",
+      "title": "YouTube edit",
+      "client": "Sample client",
+      "kind": "YouTube",
+      "aspect": "16:9",
+      "source": null,
+      "summary": "Placeholder long-form edit.",
+      "isDemo": true
+    },
+    {
+      "slug": "sample-event",
+      "title": "Event highlight",
+      "client": "Sample client",
+      "kind": "Event highlight",
+      "aspect": "16:9",
+      "source": null,
+      "summary": "Placeholder highlight video.",
+      "isDemo": true
+    }
+  ],
+  "metaAds": [
+    {
+      "slug": "sample-launch",
+      "title": "Launch campaign",
+      "client": "Sample client",
+      "objective": "Leads",
+      "platforms": [
+        "Facebook",
+        "Instagram"
+      ],
+      "aspect": "4:5",
+      "media": null,
+      "summary": "Placeholder — replace with a real ad creative, the client name and what the campaign set out to do.",
+      "results": [],
+      "isDemo": true
+    },
+    {
+      "slug": "sample-reel-ad",
+      "title": "Reel ad",
+      "client": "Sample client",
+      "objective": "Awareness",
+      "platforms": [
+        "Instagram",
+        "Reels"
+      ],
+      "aspect": "9:16",
+      "media": null,
+      "summary": "Placeholder — drop an .mp4 into /public/portfolio/ads and point `media` at it.",
+      "results": [],
+      "isDemo": true
+    },
+    {
+      "slug": "sample-offer-post",
+      "title": "Seasonal offer",
+      "client": "Sample client",
+      "objective": "Traffic",
+      "platforms": [
+        "Facebook"
+      ],
+      "aspect": "1:1",
+      "media": null,
+      "summary": "Placeholder — square image creative for a feed placement.",
+      "results": [],
+      "isDemo": true
+    },
+    {
+      "slug": "sample-story",
+      "title": "Story sequence",
+      "client": "Sample client",
+      "objective": "Engagement",
+      "platforms": [
+        "Instagram",
+        "Stories"
+      ],
+      "aspect": "9:16",
+      "media": null,
+      "summary": "Placeholder — vertical story creative.",
+      "results": [],
+      "isDemo": true
+    }
+  ],
+  "websites": [
+    {
+      "slug": "sigiri-labs",
+      "name": "SIGIRI LABS",
+      "client": "SIGIRI LABS (our own site)",
+      "url": "/",
+      "image": {
+        "src": "/images/1-1600.webp",
+        "alt": "The SIGIRI LABS lion gate opening scene"
+      },
+      "summary": "A cinematic, scroll-driven website: every scene is an image sequence scrubbed by the scroll position.",
+      "services": [
+        "Design",
+        "Development",
+        "Motion"
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "GSAP",
+        "Tailwind CSS"
+      ],
+      "year": 2026,
+      "isDemo": false
+    },
+    {
+      "slug": "sample-business-site",
+      "name": "Business website",
+      "client": "Sample client",
+      "url": "",
+      "image": null,
+      "summary": "Placeholder — replace with a real client project, a screenshot and a link.",
+      "services": [
+        "Design",
+        "Development"
+      ],
+      "stack": [
+        "Next.js"
+      ],
+      "isDemo": true
+    },
+    {
+      "slug": "sample-landing-page",
+      "name": "Campaign landing page",
+      "client": "Sample client",
+      "url": "",
+      "image": null,
+      "summary": "Placeholder — a landing page paired with a Meta ads campaign.",
+      "services": [
+        "Landing page",
+        "Ads integration"
+      ],
+      "stack": [
+        "HTML",
+        "Tailwind CSS"
+      ],
+      "isDemo": true
+    }
+  ],
+  "testimonials": []
+}

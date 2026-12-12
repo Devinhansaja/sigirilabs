@@ -85,7 +85,28 @@ When `INQUIRY_WEBHOOK_URL` is not set, the form **does not pretend to succeed**.
 
 `next.config.ts` serves `/sequences`, `/video`, `/images` and `/brand` with `Cache-Control: public, max-age=31536000, immutable`. If you change a frame, rename its folder or purge the CDN.
 
-## 6. Editing content
+## 6. Admin panel (`/admin`)
+
+A password-protected admin at `/admin` edits the portfolio (social media, video editing, Meta ads, websites, testimonials, showreel), the four services, and shows the contact-form inbox.
+
+**How saving works.** The content lives in `src/content/portfolio.json` and `src/content/services.json`. On the live site every "Publish changes" is a **commit to GitHub** through the GitHub API, and uploads are committed to `public/portfolio/…`. The host (Vercel, Netlify…) redeploys on that commit, so changes are live a minute or two later. On localhost (no `GITHUB_TOKEN`) the admin writes the files on disk instead.
+
+**Inquiries are private.** The website repo is public, so contact-form messages are never stored there. Create a separate **private** repo (e.g. `sigirilabs-inbox`) and point `INQUIRIES_REPO` at it; the admin checks that GitHub reports it as private before storing anything. Locally, messages go to `./.inbox` (git-ignored).
+
+Set these on the host:
+
+| Variable | Meaning |
+|---|---|
+| `ADMIN_PASSWORD` | The admin password. Long and random. |
+| `ADMIN_SESSION_SECRET` | 32+ random characters used to sign the login cookie (8 hours). Changing it signs everyone out. |
+| `GITHUB_TOKEN` | Fine-grained personal access token with **Contents: Read and write** on the website repo and the inbox repo only. |
+| `GITHUB_REPO` | `owner/name` of this website repo. |
+| `GITHUB_BRANCH` | Branch the site deploys from (default `main`). |
+| `INQUIRIES_REPO` | `owner/name` of the **private** inbox repo. |
+
+Limits: uploads are WebP, JPG, PNG or MP4 up to 4 MB (serverless request limit). Put longer videos on YouTube and paste the link. Login is throttled to 5 attempts per 10 minutes per IP.
+
+## 7. Editing content
 
 | File | What it controls |
 |---|---|
@@ -97,7 +118,7 @@ When `INQUIRY_WEBHOOK_URL` is not set, the form **does not pretend to succeed**.
 | `src/config/scenes.ts` | Chapter labels in the side progress indicator |
 | `src/app/privacy`, `src/app/terms` | Placeholder legal pages. Replace them with reviewed text |
 
-### Portfolio (`src/config/portfolio.ts`)
+### Portfolio (`src/content/*.json`, or the admin)
 
 The homepage Services and Work sections, `/services` and the `/work` pages (Social Media, Video Editing, Meta Ads, Websites) read everything from this one file:
 
@@ -109,7 +130,7 @@ The homepage Services and Work sections, `/services` and the `/work` pages (Soci
 
 Set `isDemo: false` on an item once it is real; that removes its "Sample" badge.
 
-## 7. Architecture notes
+## 8. Architecture notes
 
 - **Scenes** (`src/components/scenes/`): Lion Gate → Sigiriya rock (one shared track), Fresco, Summit hotspots (Why us), Royal Innovator (Web development), then Services, Work and Contact.
 - **Pinning** uses CSS `position: sticky` stages inside tall tracks, not ScrollTrigger pin-spacers. Consecutive scenes overlap by `0.7 × 100vh`, so one scene fades out while the next fades in. Each scene's timeline is normalized to 0–1 and scrubbed by ScrollTrigger (`scrub: true`), so everything reverses on scroll-up.
@@ -117,7 +138,7 @@ Set `isDemo: false` on an item once it is real; that removes its "Sample" badge.
 - **Mobile**: separate layouts and timings through `gsap.matchMedia`, the 960px frame tier, every 2nd frame, canvas DPR 1.5, a short scrub catch-up (0.35s) for smoother touch scrolling, no backdrop blur and no particle layer.
 - **Reduced motion** (`prefers-reduced-motion`): Lenis is off and every scene renders a static poster layout with all of its content.
 
-## 8. Honest limitations
+## 9. Honest limitations
 
 - The clips are **AI-generated video**. There is some camera drift and inconsistency:
   - Lion Gate frames 145–191 are unused because the camera drifts.

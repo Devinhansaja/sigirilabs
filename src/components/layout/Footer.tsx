@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { brand } from "@/config/brand";
 import { contact, whatsappLink } from "@/config/contact";
 import { services } from "@/config/portfolio";
@@ -12,6 +13,8 @@ export function Footer() {
   const { scrollTo } = useEngine();
   const wa = whatsappLink();
   const year = 2026;
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
 
   const col = "text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-gold-deep";
   const link = "link-underline text-sm text-ink";

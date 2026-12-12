@@ -73,6 +73,8 @@ export function Navigation() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
+  if (pathname.startsWith("/admin")) return null;
+
   const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
   return (
