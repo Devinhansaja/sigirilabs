@@ -13,6 +13,7 @@ import type { SequenceSize } from "@/config/assets";
 import { SigiriyaRockScene, type RockLayerHandle } from "./SigiriyaRockScene";
 import { StaticScene } from "./StaticScene";
 import { Arrow } from "./SceneCopy";
+import { BrahmiMark } from "@/components/effects/Brahmi";
 
 /**
  * SCENE 01 — THE LION GATE (+ SCENE 02 inside the same pinned track).
@@ -149,12 +150,12 @@ export function LionGateScene() {
 
       {/* Intro typography — small, never covering the paws */}
       <div ref={intro} className="pointer-events-none absolute inset-0">
-        <p
-          data-intro
-          className="absolute inset-x-0 top-[calc(var(--nav-h)+3svh)] px-4 text-center font-serif text-[clamp(0.95rem,0.8rem+0.6vw,1.35rem)] italic tracking-[0.32em] text-stone"
-        >
-          <span className="sr-only">SIGIRI LABS — </span>SOCIAL · VIDEO · META ADS · WEB
-        </p>
+        <div data-intro className="absolute inset-x-0 top-[calc(var(--nav-h)+1.5svh)] px-4 text-center">
+          <BrahmiMark className="block text-[clamp(1.5rem,1.1rem+1.4vw,2.4rem)]" />
+          <p className="mt-2 font-display text-[clamp(0.78rem,0.7rem+0.4vw,1.05rem)] tracking-[0.32em] text-stone">
+            <span className="sr-only">SIGIRI LABS — </span>SOCIAL · VIDEO · META ADS · WEB
+          </p>
+        </div>
         <div data-intro className="absolute inset-x-0 bottom-[3.5svh] flex flex-col items-center gap-3">
           <span className="text-[0.62rem] font-semibold tracking-[0.34em] text-stone">SCROLL TO BEGIN</span>
           <span aria-hidden className="relative block h-10 w-px overflow-hidden bg-line">

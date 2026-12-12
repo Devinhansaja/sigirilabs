@@ -6,6 +6,7 @@ import { contact, whatsappLink } from "@/config/contact";
 import { services } from "@/config/portfolio";
 import { useEngine } from "@/components/engine/AnimationEngine";
 import { Wordmark } from "./Wordmark";
+import { BrahmiMark } from "@/components/effects/Brahmi";
 
 export function Footer() {
   const { scrollTo } = useEngine();
@@ -16,13 +17,18 @@ export function Footer() {
   const link = "link-underline text-sm text-ink";
 
   return (
-    <footer className="relative z-10 bg-ivory">
+    <footer className="relative z-10 overflow-hidden bg-ivory">
       <div className="heritage-rule" aria-hidden />
+      {/* Brahmi inscription band, like the lettering on the Mirror Wall */}
+      <div className="border-b border-line py-6 text-center">
+        <BrahmiMark repeat={3} className="text-[clamp(1.4rem,1rem+2vw,2.8rem)]" />
+        <p className="mt-2 text-[0.6rem] font-semibold uppercase tracking-[0.3em] text-stone">“Sigiri” in Brahmi script</p>
+      </div>
       <div className="mx-auto max-w-[96rem] px-6 pb-10 pt-20 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div>
             <Wordmark className="h-8" />
-            <p className="mt-6 font-display text-3xl italic text-stone">{brand.tagline}</p>
+            <p className="mt-6 font-display text-2xl text-stone">{brand.tagline}</p>
             {(contact.email || contact.phone || contact.address) && (
               <address className="mt-6 space-y-1 text-sm not-italic text-stone">
                 {contact.email && (

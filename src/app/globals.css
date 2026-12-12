@@ -18,6 +18,8 @@
   --color-line: #e2e2e2;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-inscription: var(--font-cinzel), "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-brahmi: var(--font-brahmi), "Noto Sans Brahmi", sans-serif;
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
   --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,11 +74,32 @@ html.lenis body {
 
 @layer components {
 /* ───────────────────────── Typography helpers ───────────────────────── */
+/* Headlines: inscription capitals, like letters cut into the rock. */
 .font-display {
-  font-family: var(--font-serif);
+  font-family: var(--font-inscription);
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
+  letter-spacing: 0.01em;
+  line-height: 1.04;
+  /* Cinzel's capitals are much wider than the Garamond the layout was sized for:
+     scale it so headlines keep the same footprint. */
+  font-size-adjust: 0.35;
+}
+/* Cinzel has no italic — accent words stay upright, in fresco red. */
+.font-display em,
+.font-display i {
+  font-style: normal;
+}
+
+/* Brahmi script, carved: pale stone with a light edge above and a shadow below. */
+.brahmi {
+  font-family: var(--font-brahmi);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  color: #a3a3a3;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 -1px 0 rgba(0, 0, 0, 0.18);
 }
 
 .eyebrow {

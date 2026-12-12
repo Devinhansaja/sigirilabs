@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useEngine } from "@/components/engine/AnimationEngine";
 import { brand } from "@/config/brand";
+import { BrahmiMark } from "@/components/effects/Brahmi";
 import { timings } from "@/config/animation";
 import { chooseSize, gateBoxWidth, getLoader } from "@/lib/sequence-loader";
 
@@ -80,6 +81,7 @@ export function Preloader() {
       }`}
     >
       <div className="flex flex-col items-center px-6 text-center">
+        <BrahmiMark className="mb-5 text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)]" />
         <p className="font-display text-[clamp(2.2rem,1.6rem+3vw,4.4rem)] tracking-[0.18em]">{brand.name}</p>
         <p className="mt-4 text-[0.66rem] font-semibold uppercase tracking-[0.42em] text-stone">{brand.preloaderLine}</p>
         <div className="relative mt-10 h-px w-[min(18rem,60vw)] overflow-hidden bg-line">

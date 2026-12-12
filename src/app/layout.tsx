@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/config/brand";
 import { AnimationEngine } from "@/components/engine/AnimationEngine";
@@ -11,6 +11,22 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+/** Inscription capitals for headlines — letters cut in stone. */
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+/** Brahmi — the script family of the Sigiriya inscriptions, used for decorative carved accents. */
+const brahmi = Noto_Sans_Brahmi({
+  variable: "--font-brahmi",
+  subsets: ["brahmi"],
+  weight: "400",
   display: "swap",
 });
 
@@ -64,7 +80,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${brahmi.variable} ${manrope.variable}`}>
       <body>
         <noscript>
           <style>{`[data-preloader]{display:none!important}.invisible{visibility:visible!important}`}</style>
