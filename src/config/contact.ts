@@ -1,16 +1,16 @@
 /**
  * Contact information.
  *
- * Intentionally EMPTY: no phone numbers, emails or addresses have been invented.
- * Fill in the real values and the related UI (WhatsApp button, footer, contact
- * page, structured data) appears automatically. Empty values are hidden.
+ * Only real details supplied by SIGIRI LABS. Empty values are hidden, and the
+ * related UI (WhatsApp button, footer, contact page, structured data) appears
+ * automatically when a value is filled in.
  */
 export const contact = {
   /** International format digits only, e.g. "94771234567". Leave empty to hide WhatsApp actions. */
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   whatsappGreeting: "Hello SIGIRI LABS, I would like to know more about your services.",
-  email: "",
-  phone: "",
+  email: "sigirilabs@gmail.com",
+  phone: "+94 77 206 9661",
   address: "",
   openingHours: "",
   social: [

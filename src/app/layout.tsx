@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Manrope, Noto_Sans_Brahmi } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/config/brand";
+import { contact } from "@/config/contact";
 import { AnimationEngine } from "@/components/engine/AnimationEngine";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
@@ -76,6 +77,8 @@ const orgJsonLd = {
   logo: `${brand.siteUrl}/brand/wordmark.png`,
   description: brand.description,
   slogan: brand.tagline,
+  ...(contact.email ? { email: contact.email } : {}),
+  ...(contact.phone ? { telephone: contact.phone.replace(/\s/g, "") } : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
