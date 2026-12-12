@@ -39,7 +39,7 @@ export class SequenceLoader {
     this.count = this.manifest.frameCount;
     this.frames = new Array(this.count).fill(null);
     this.state = new Uint8Array(this.count);
-    this.maxConcurrent = size === "mobile" ? 4 : 6;
+    this.maxConcurrent = size === "mobile" || size === "phone" ? 4 : 6;
   }
 
   url(i: number) {
@@ -220,19 +220,22 @@ export function canvasDpr() {
  * browsers from evicting and re-decoding frames mid-scroll (the main cause of jank).
  */
 export function frameStride(size: SequenceSize) {
-  return size === "mobile" ? 2 : 1;
+  return size === "mobile" || size === "phone" ? 2 : 1;
 }
 
 export function chooseSize(boxCssWidth: number): SequenceSize {
   if (typeof window === "undefined") return "desktop";
-  if (isPhone()) return "mobile";
+  if (isPhone()) return "phone";
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let px = boxCssWidth * dpr;
   const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
   if (nav.connection?.saveData || /2g/.test(nav.connection?.effectiveType ?? "")) px *= 0.5;
   if (nav.deviceMemory && nav.deviceMemory <= 4) px *= 0.75;
+  // The 1920px frames are ~2x the bytes of 1280px ones; only use them when the
+  // canvas is genuinely wider than 1280 * 1.35 device pixels (upscaling below
+  // that is not visible on these soft, white-backdrop renders).
   if (px <= 1050) return "mobile";
-  if (px <= 1440) return "tablet";
+  if (px <= 1730) return "tablet";
   return "desktop";
 }
 

@@ -203,19 +203,22 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
       if (loader.failing && modeRef.current === "frames") setMode("video");
     }, 1500);
 
-    const startCoarse = () => loader.requestCoarse(from, to, 8);
+    const phone = isPhone();
+    const startCoarse = () => loader.requestCoarse(from, to, 4);
     const startFull = () => loader.requestRange(from, to, stride.current);
     if (eager) startCoarse();
 
-    // Near (within ~1.5 viewports): coarse pass. Close (~0.5 viewport): fill every frame.
-    const near = new IntersectionObserver((e) => e[0].isIntersecting && startCoarse(), { rootMargin: "150% 0px" });
-    const close = new IntersectionObserver((e) => e[0].isIntersecting && startFull(), { rootMargin: "60% 0px" });
+    // Near: coarse pass. Close: fill every frame. Both start several screens
+    // ahead so, on a real connection, the whole scene is downloaded before it
+    // pins and the frames keep up with the scroll instead of trailing it.
+    const near = new IntersectionObserver((e) => e[0].isIntersecting && startCoarse(), { rootMargin: phone ? "400% 0px" : "350% 0px" });
+    const close = new IntersectionObserver((e) => e[0].isIntersecting && startFull(), { rootMargin: phone ? "250% 0px" : "200% 0px" });
     // Far away (beyond ~4 viewports): release fine frames to reclaim memory.
     const far = new IntersectionObserver(
       (e) => {
         if (!e[0].isIntersecting) loader.trim(8);
       },
-      { rootMargin: isPhone() ? "200% 0px" : "400% 0px" },
+      { rootMargin: "500% 0px" },
     );
     near.observe(wrap);
     close.observe(wrap);

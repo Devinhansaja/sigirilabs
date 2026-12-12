@@ -53,6 +53,8 @@ const SIZES = [
   { name: "desktop", width: 1920, quality: 66 },
   { name: "tablet", width: 1280, quality: 66 },
   { name: "mobile", width: 960, quality: 64 },
+  // Phones (< 768px): lighter frames so a scene downloads before the user scrolls into it.
+  { name: "phone", width: 720, quality: 50 },
 ];
 
 const args = process.argv.slice(2);

@@ -25,6 +25,11 @@
         "path": "/sequences/lion-gate/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/lion-gate/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -56,6 +61,11 @@
         "path": "/sequences/sigiriya-rotation/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/sigiriya-rotation/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -87,6 +97,11 @@
         "path": "/sequences/frescoes/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/frescoes/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -118,6 +133,11 @@
         "path": "/sequences/summit/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/summit/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -149,6 +169,11 @@
         "path": "/sequences/classroom-01/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/classroom-01/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -180,6 +205,11 @@
         "path": "/sequences/classroom-02/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/classroom-02/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -211,6 +241,11 @@
         "path": "/sequences/royal-innovator/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/royal-innovator/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -242,6 +277,11 @@
         "path": "/sequences/support-character/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/support-character/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,
@@ -273,6 +313,11 @@
         "path": "/sequences/warriors/mobile/frame_{index}.webp",
         "width": 960,
         "height": 540
+      },
+      "phone": {
+        "path": "/sequences/warriors/phone/frame_{index}.webp",
+        "width": 720,
+        "height": 406
       }
     },
     "padding": 4,

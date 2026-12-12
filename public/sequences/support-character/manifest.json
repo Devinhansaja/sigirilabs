@@ -24,6 +24,11 @@
       "path": "/sequences/support-character/mobile/frame_{index}.webp",
       "width": 960,
       "height": 540
+    },
+    "phone": {
+      "path": "/sequences/support-character/phone/frame_{index}.webp",
+      "width": 720,
+      "height": 406
     }
   },
   "padding": 4,
