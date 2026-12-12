@@ -37,6 +37,7 @@ export default function ContactPage() {
           </p>
         }
         image={stills.support}
+        loop="support-character"
       />
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-20 lg:grid-cols-[1fr_22rem]">
         <div id="inquiry" className="scroll-mt-28">

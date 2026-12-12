@@ -25,6 +25,7 @@ export default function WorkPage() {
         }
         intro={<p>Pages we handle, videos we edit, campaigns we run and websites we build. Pick a service to filter.</p>}
         image={stills.king}
+        loop="royal-innovator"
       />
       <WorkTabs />
       <section className="mx-auto max-w-7xl px-6 py-20" aria-label="All work">

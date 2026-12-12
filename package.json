@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint src scripts",
     "typecheck": "tsc --noEmit",
-    "assets": "node scripts/prepare-assets.mjs"
+    "assets": "node scripts/prepare-assets.mjs",
+    "assets:loops": "node scripts/make-loops.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

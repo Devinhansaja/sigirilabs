@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { LoopVideo } from "@/components/effects/LoopVideo";
 import { PageHero } from "@/components/layout/PageHero";
 import { stills } from "@/config/assets";
 import { hotspots } from "@/config/hotspots";
@@ -38,11 +38,12 @@ export default function AboutPage() {
           </p>
         }
         image={stills.rock}
+        loop="sigiriya-rotation"
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center" aria-labelledby="identity">
-        <div className="feather relative aspect-video mix-blend-multiply">
-          <Image src={stills.frescoes.src} alt={stills.frescoes.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" />
+        <div className="feather relative aspect-video">
+          <LoopVideo src="/video/loop/frescoes.mp4" poster="/sequences/frescoes/poster.webp" alt={stills.frescoes.alt} sizes="(min-width:1024px) 50vw, 100vw" />
         </div>
         <div>
           <p className="eyebrow">Who we are</p>

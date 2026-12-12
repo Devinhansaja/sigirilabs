@@ -1,12 +1,12 @@
-import Image from "next/image";
+import { LoopVideo } from "@/components/effects/LoopVideo";
 import Link from "next/link";
 import { stills } from "@/config/assets";
 
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[80svh] max-w-5xl flex-col items-center justify-center px-6 pt-[var(--nav-h)] text-center">
-      <div className="feather relative aspect-video w-full max-w-xl mix-blend-multiply">
-        <Image src={stills.lionHalves.src} alt={stills.lionHalves.alt} fill priority sizes="36rem" className="object-contain" />
+      <div className="feather relative aspect-video w-full max-w-xl">
+        <LoopVideo src="/video/loop/lion-gate.mp4" poster="/sequences/lion-gate/poster.webp" alt={stills.lionHalves.alt} sizes="36rem" priority />
       </div>
       <p className="eyebrow mt-6">404 — Path not found</p>
       <h1 className="mt-4 font-display text-[clamp(2.4rem,1.6rem+3vw,4.4rem)]">

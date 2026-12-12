@@ -32,6 +32,7 @@ export default function ServicesPage() {
         }
         intro={<p>Four crafts under one roof — so your posts, videos, ads and website all speak with one voice.</p>}
         image={stills.summit}
+        loop="summit"
       />
 
       <section className="mx-auto max-w-7xl px-6 py-20" aria-label="Our services">
