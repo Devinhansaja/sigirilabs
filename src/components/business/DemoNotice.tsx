@@ -14,8 +14,8 @@ export function Monogram({ text, className }: { text: string; className?: string
       className={`grid place-items-center overflow-hidden bg-ivory font-display text-gold ${className ?? "relative"}`}
     >
       <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 100 125" preserveAspectRatio="none">
-        <path d="M10 125V40a40 40 0 0 1 80 0v85" fill="none" stroke="#B88C51" strokeWidth=".4" />
-        <path d="M20 125V44a30 30 0 0 1 60 0v81" fill="none" stroke="#B88C51" strokeWidth=".3" />
+        <path d="M10 125V40a40 40 0 0 1 80 0v85" fill="none" stroke="#161616" strokeWidth=".4" />
+        <path d="M20 125V44a30 30 0 0 1 60 0v81" fill="none" stroke="#161616" strokeWidth=".3" />
       </svg>
       <span className="relative text-[clamp(2.5rem,2rem+2vw,4rem)]">{text}</span>
     </div>

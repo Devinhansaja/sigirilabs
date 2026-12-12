@@ -2,7 +2,7 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { manifests, type SequenceId, type SequenceSize } from "@/config/assets";
-import { chooseSize, getLoader, type SequenceLoader } from "@/lib/sequence-loader";
+import { canvasDpr, chooseSize, frameStride, getLoader, isPhone, type SequenceLoader } from "@/lib/sequence-loader";
 
 export type ScrollSequenceHandle = {
   /** Normalized progress 0–1 mapped onto [range[0], range[1]]. */
@@ -59,6 +59,7 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
   const split = useRef(0);
   const raf = useRef(0);
   const dirty = useRef(true);
+  const stride = useRef(1);
   const onFrameRef = useRef(onFrame);
   const [mode, setMode] = useState<"frames" | "video" | "poster">("frames");
   const [hasPainted, setHasPainted] = useState(false);
@@ -139,7 +140,9 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
   };
 
   const goTo = (i: number) => {
-    const clamped = Math.max(from, Math.min(to, Math.round(i)));
+    let clamped = Math.max(from, Math.min(to, Math.round(i)));
+    // Snap to the frames this rendition actually loads (every 2nd on phones).
+    if (stride.current > 1 && clamped !== to) clamped = Math.min(to, from + Math.round((clamped - from) / stride.current) * stride.current);
     if (clamped === target.current && !dirty.current) return;
     target.current = clamped;
     dirty.current = true;
@@ -166,7 +169,7 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
     if (!wrap || !canvas) return;
     const ro = new ResizeObserver(() => {
       const r = wrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = canvasDpr();
       const w = Math.max(1, Math.round(r.width * dpr));
       const h = Math.max(1, Math.round(r.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -186,6 +189,7 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
     if (!wrap) return;
     const chosen = size ?? chooseSize(wrap.getBoundingClientRect().width || window.innerWidth);
     const loader = getLoader(sequence, chosen);
+    stride.current = frameStride(chosen);
     loaderRef.current = loader;
     loader.setFocus(target.current);
 
@@ -200,7 +204,7 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
     }, 1500);
 
     const startCoarse = () => loader.requestCoarse(from, to, 8);
-    const startFull = () => loader.requestRange(from, to);
+    const startFull = () => loader.requestRange(from, to, stride.current);
     if (eager) startCoarse();
 
     // Near (within ~1.5 viewports): coarse pass. Close (~0.5 viewport): fill every frame.
@@ -211,7 +215,7 @@ export const ScrollSequence = forwardRef<ScrollSequenceHandle, Props>(function S
       (e) => {
         if (!e[0].isIntersecting) loader.trim(8);
       },
-      { rootMargin: "400% 0px" },
+      { rootMargin: isPhone() ? "200% 0px" : "400% 0px" },
     );
     near.observe(wrap);
     close.observe(wrap);

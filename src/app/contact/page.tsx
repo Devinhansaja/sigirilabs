@@ -6,7 +6,7 @@ import { contact, whatsappLink } from "@/config/contact";
 
 export const metadata: Metadata = {
   title: "Contact & Enrollment",
-  description: "Have a question about your learning journey? Connect with the SIGIRI LABS team and discover your next step.",
+  description: "Start a project with SIGIRI LABS — social media handling, video editing, Meta ads and web development.",
   alternates: { canonical: "/contact" },
 };
 
@@ -22,26 +22,26 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Your journey starts here"
+        eyebrow="Let’s work together"
         title={
           <>
-            Your Future
+            Your Brand&apos;s Next
             <br />
-            <em className="text-maroon">Begins Here.</em>
+            <em className="text-maroon">Chapter Starts Here.</em>
           </>
         }
         intro={
           <p>
-            Have a question about your learning journey? Explore your options, connect with our team, and discover your next step with SIGIRI
-            LABS.
+            Need your pages handled, videos edited, ads running or a new website? Tell us about your brand and we&apos;ll put together the right
+            plan.
           </p>
         }
         image={stills.support}
       />
       <section className="mx-auto grid max-w-7xl gap-16 px-6 py-20 lg:grid-cols-[1fr_22rem]">
         <div id="inquiry" className="scroll-mt-28">
-          <h2 className="font-display text-4xl">Send an inquiry</h2>
-          <p className="mt-2 text-sm text-stone">Tell us what you would like to learn — we&apos;ll help you find your next step.</p>
+          <h2 className="font-display text-4xl">Start a project</h2>
+          <p className="mt-2 text-sm text-stone">Tell us what you need — we&apos;ll reply with a plan and a quote.</p>
           <div className="mt-10">
             <ContactForm />
           </div>

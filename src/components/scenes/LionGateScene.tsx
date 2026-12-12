@@ -85,25 +85,25 @@ export function LionGateScene() {
           id="discover"
           label="Discover SIGIRI LABS"
           image={stills.rock}
-          eyebrow="01 / Discover SIGIRI LABS"
+          eyebrow="01 / SIGIRI LABS — Digital Studio"
           title={
             <>
-              Ancient Intelligence.
+              We Build Brands
               <br />
-              <em className="text-maroon">Future Innovation.</em>
+              <em className="text-maroon">People Stop For.</em>
             </>
           }
         >
           <p className="lede">
-            Inspired by the timeless ingenuity of Sri Lanka, SIGIRI LABS connects knowledge, creativity, and modern technology to
-            empower the next generation of innovators.
+            A Sri Lankan digital studio for social media handling, video editing, Meta ads and web development — built on the timeless
+            craft of Sigiriya, made for brands that want to grow.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/about" className="btn btn-primary">
-              Explore Our World <Arrow />
+            <Link href="/services" className="btn btn-primary">
+              Our Services <Arrow />
             </Link>
-            <Link href="/courses" className="btn btn-ghost">
-              Discover Our Courses
+            <Link href="/work" className="btn btn-ghost">
+              See Our Work
             </Link>
           </div>
         </StaticScene>
@@ -153,7 +153,7 @@ export function LionGateScene() {
           data-intro
           className="absolute inset-x-0 top-[calc(var(--nav-h)+3svh)] px-4 text-center font-serif text-[clamp(0.95rem,0.8rem+0.6vw,1.35rem)] italic tracking-[0.32em] text-stone"
         >
-          <span className="sr-only">SIGIRI LABS — </span>THE GATEWAY TO THE FUTURE
+          <span className="sr-only">SIGIRI LABS — </span>SOCIAL · VIDEO · META ADS · WEB
         </p>
         <div data-intro className="absolute inset-x-0 bottom-[3.5svh] flex flex-col items-center gap-3">
           <span className="text-[0.62rem] font-semibold tracking-[0.34em] text-stone">SCROLL TO BEGIN</span>

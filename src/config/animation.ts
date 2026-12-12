@@ -52,18 +52,6 @@ export const timings = {
     symbols: { start: 0.36, end: 0.74 },
     outro: { start: 0.78, end: 0.9 },
   },
-  academy: {
-    length: { desktop: 5.2, mobile: 4.0 },
-    overlap: 0.7,
-    establish: { start: 0.08, end: 0.2 },
-    cutToVideo: { start: 0.2, end: 0.27 },
-    frames: { start: 0.24, end: 0.6 },
-    moveAside: { start: 0.42, end: 0.56 },
-    copy: { start: 0.48, end: 0.64 },
-    cutToSecond: { start: 0.66, end: 0.72 },
-    secondFrames: { start: 0.68, end: 0.96 },
-    outro: { start: 0.96, end: 1 },
-  },
 } as const;
 
 /** Frame-index rounding: always land on an integer frame (no interpolation blur). */

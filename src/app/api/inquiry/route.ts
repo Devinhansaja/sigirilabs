@@ -41,7 +41,6 @@ export async function POST(request: Request) {
     phone: (data.phone ?? "").trim(),
     interest: data.interest!.trim(),
     message: data.message!.trim(),
-    course: (data.course ?? "").trim() || undefined,
     receivedAt: new Date().toISOString(),
     source: "sigirilabs-website",
   };

@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { brand } from "@/config/brand";
 import { contact, whatsappLink } from "@/config/contact";
-import { courses } from "@/config/courses";
-import { lecturers } from "@/config/lecturers";
+import { services } from "@/config/portfolio";
 import { useEngine } from "@/components/engine/AnimationEngine";
 import { Wordmark } from "./Wordmark";
 
@@ -47,11 +46,8 @@ export function Footer() {
               {[
                 ["Home", "/"],
                 ["About", "/about"],
+                ["Services", "/services"],
                 ["Our Work", "/work"],
-                ["Meta Ads", "/work/meta-ads"],
-                ["Websites", "/work/websites"],
-                ["Recordings", "/work/recordings"],
-                ["Technology", "/technology"],
                 ["Contact", "/contact"],
               ].map(([l, h]) => (
                 <li key={h}>
@@ -63,39 +59,34 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Courses">
-            <h2 className={col}>Courses</h2>
+          <nav aria-label="Services">
+            <h2 className={col}>Services</h2>
             <ul className="mt-5 space-y-2.5">
-              {courses.slice(0, 4).map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/courses/${c.slug}`} className={link}>
-                    {c.name}
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link href={s.href} className={link}>
+                    {s.title}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/courses" className={`${link} text-maroon`}>
-                  All courses →
-                </Link>
-              </li>
             </ul>
           </nav>
 
-          <nav aria-label="Lecturer profiles">
-            <h2 className={col}>Lecturer Profiles</h2>
+          <nav aria-label="Our work">
+            <h2 className={col}>Our Work</h2>
             <ul className="mt-5 space-y-2.5">
-              {lecturers.slice(0, 4).map((l) => (
-                <li key={l.slug}>
-                  <Link href={`/lecturers/${l.slug}`} className={link}>
-                    {l.name}
+              {[
+                ["Social Media", "/work/social-media"],
+                ["Video Editing", "/work/video-editing"],
+                ["Meta Ads", "/work/meta-ads"],
+                ["Websites", "/work/websites"],
+              ].map(([l, h]) => (
+                <li key={h}>
+                  <Link href={h} className={link}>
+                    {l}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/lecturers" className={`${link} text-maroon`}>
-                  All lecturers →
-                </Link>
-              </li>
             </ul>
           </nav>
 
@@ -104,7 +95,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2.5">
               <li>
                 <Link href="/contact" className={link}>
-                  Send an inquiry
+                  Start a project
                 </Link>
               </li>
               {wa && (

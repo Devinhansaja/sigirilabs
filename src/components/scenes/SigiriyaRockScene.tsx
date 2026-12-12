@@ -79,7 +79,7 @@ export const SigiriyaRockScene = forwardRef<RockLayerHandle>(function SigiriyaRo
             rx="49"
             ry="9"
             fill="none"
-            stroke="#B88C51"
+            stroke="#161616"
             strokeWidth="0.15"
             pathLength={1}
             strokeDasharray="1"
@@ -100,22 +100,22 @@ export const SigiriyaRockScene = forwardRef<RockLayerHandle>(function SigiriyaRo
       <div className="absolute inset-0 flex items-end px-6 pb-[6svh] lg:items-center lg:px-[6vw] lg:pb-0">
         <SceneCopy
           ref={copy}
-          eyebrow="01 / Discover SIGIRI LABS"
-          lines={["Ancient Intelligence.", <em key="f" className="text-maroon">Future Innovation.</em>]}
+          eyebrow="01 / SIGIRI LABS — Digital Studio"
+          lines={["We Build Brands", <em key="f" className="text-maroon">People Stop For.</em>]}
           className="invisible interactive max-w-[40rem] lg:max-w-[38vw]"
           as="h1"
           body={
             <p>
-              Inspired by the timeless ingenuity of Sri Lanka, SIGIRI LABS connects knowledge, creativity, and modern technology
-              to empower the next generation of innovators.
+              A Sri Lankan digital studio for social media handling, video editing, Meta ads and web development — built on the
+              timeless craft of Sigiriya, made for brands that want to grow.
             </p>
           }
         >
-          <Link href="/about" className="btn btn-primary">
-            Explore Our World <Arrow />
+          <Link href="/services" className="btn btn-primary">
+            Our Services <Arrow />
           </Link>
-          <Link href="/courses" className="btn btn-ghost">
-            Discover Our Courses
+          <Link href="/work" className="btn btn-ghost">
+            See Our Work
           </Link>
         </SceneCopy>
       </div>

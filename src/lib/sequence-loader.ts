@@ -71,9 +71,10 @@ export class SequenceLoader {
     this.request(list);
   }
 
-  requestRange(from: number, to: number) {
-    const list: number[] = [];
-    for (let i = from; i <= to; i++) list.push(i);
+  /** Every `step`-th frame of [from, to], always including `to`. */
+  requestRange(from: number, to: number, step = 1) {
+    const list: number[] = [to];
+    for (let i = from; i <= to; i += step) list.push(i);
     this.request(list);
   }
 
@@ -203,8 +204,28 @@ export function getLoader(id: SequenceId, size: SequenceSize) {
  * Pick the rendition for a canvas box: device pixels needed, capped at DPR 2,
  * stepped down on Save-Data or low-memory devices.
  */
+/** Phones: small screen. They get lighter renditions, a lower canvas DPR and every other frame. */
+export function isPhone() {
+  return typeof window !== "undefined" && window.innerWidth < 768;
+}
+
+/** Canvas backing-store DPR: 2 on larger screens, 1.5 on phones (≈44% fewer pixels to draw and composite). */
+export function canvasDpr() {
+  return Math.min(window.devicePixelRatio || 1, isPhone() ? 1.5 : 2);
+}
+
+/**
+ * Frame step for a rendition. Phones load and draw every 2nd frame: half the
+ * downloads and half the decoded-image memory, which is what keeps mobile
+ * browsers from evicting and re-decoding frames mid-scroll (the main cause of jank).
+ */
+export function frameStride(size: SequenceSize) {
+  return size === "mobile" ? 2 : 1;
+}
+
 export function chooseSize(boxCssWidth: number): SequenceSize {
   if (typeof window === "undefined") return "desktop";
+  if (isPhone()) return "mobile";
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let px = boxCssWidth * dpr;
   const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };

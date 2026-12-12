@@ -77,7 +77,7 @@ export function Navigation() {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-700 ${
-          compact ? "border-b border-line/70 bg-paper/80 backdrop-blur-md" : "border-b border-transparent bg-transparent"
+          compact ? "border-b border-line/70 bg-paper/95 lg:bg-paper/80 lg:backdrop-blur-md" : "border-b border-transparent bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[var(--nav-h)] max-w-[96rem] items-center justify-between px-5 lg:px-10">
@@ -107,13 +107,13 @@ export function Navigation() {
 
           <div className="ml-auto flex items-center gap-3 lg:ml-0">
             <Link
-              href="/courses"
+              href="/contact#inquiry"
               className={`btn btn-primary hidden h-10 px-5 text-[0.68rem] transition-opacity duration-700 sm:inline-flex ${
                 compact ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
               tabIndex={compact ? undefined : -1}
             >
-              Explore Courses
+              Get a Quote
             </Link>
             <button
               ref={menuBtn}
@@ -163,8 +163,8 @@ export function Navigation() {
                 ))}
               </ul>
             </nav>
-            <Link href="/courses" className="btn btn-primary mt-auto justify-center">
-              Explore Courses
+            <Link href="/contact#inquiry" className="btn btn-primary mt-auto justify-center">
+              Get a Quote
             </Link>
           </motion.div>
         )}

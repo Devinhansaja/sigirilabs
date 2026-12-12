@@ -1,52 +1,199 @@
 /**
- * Portfolio — the agency side of SIGIRI LABS.
+ * Services and portfolio — everything on the homepage services/work sections,
+ * /services and /work/* comes from this file.
  *
- * Everything shown on /work, /work/meta-ads, /work/websites and /work/recordings
- * comes from this file. Entries marked `isDemo: true` are layout placeholders and are
- * labelled as such on the site. Replace them with real work and set `isDemo: false`
+ * Entries marked `isDemo: true` are layout placeholders and are labelled
+ * "Sample" on the site. Replace them with real work and set `isDemo: false`
  * (or delete them).
  *
- * Media files go in /public/portfolio/… (see README → "Portfolio"):
- *   public/portfolio/ads/<file>.jpg|.webp|.mp4
- *   public/portfolio/websites/<file>.webp       (a full-width screenshot, ~1600px wide)
- *   public/portfolio/recordings/<file>.mp4      (or use a YouTube video id instead)
+ * Media files go in /public/portfolio/…:
+ *   public/portfolio/social/<file>.webp     social media posts / page screenshots
+ *   public/portfolio/videos/<file>.mp4      edited videos (or use a YouTube id)
+ *   public/portfolio/ads/<file>.webp|.mp4   Meta ad creatives
+ *   public/portfolio/websites/<file>.webp   website screenshots (~1600px wide, 16:10)
  *
- * Honesty rule: only fill `results` with numbers you can show from Ads Manager.
- * Leave it empty otherwise — the card simply won't show a results block.
+ * Honesty rule: only fill `results` with numbers you can show (Ads Manager,
+ * Meta Business Suite, analytics). Leave them empty otherwise.
  */
 
 /* ---------------------------------------------------------------- services */
 
-export const services = [
+export type ServiceId = "social" | "video" | "ads" | "web";
+
+export type Service = {
+  id: ServiceId;
+  number: string;
+  title: string;
+  /** One-line promise shown in the accordion header. */
+  tagline: string;
+  body: string;
+  /** What's included — shown as tags. */
+  includes: string[];
+  href: string;
+  cta: string;
+};
+
+export const services: Service[] = [
   {
     id: "social",
     number: "01",
-    title: "Social Media & Meta Ads",
-    body: "Page management, content creation and paid campaigns on Facebook and Instagram — planned, designed and measured.",
+    title: "Social Media Handling",
+    tagline: "Your pages, run properly — every day.",
+    body: "We plan, design and publish your content, reply to your audience and keep your brand consistent across Facebook, Instagram and TikTok, so your pages grow while you run your business.",
+    includes: ["Content calendar", "Post & story design", "Captions", "Community replies", "Page setup", "Monthly report"],
+    href: "/work/social-media",
+    cta: "See social work",
+  },
+  {
+    id: "video",
+    number: "02",
+    title: "Video Editing",
+    tagline: "Thumb-stopping reels, ads and stories.",
+    body: "Short-form reels, ad videos, YouTube edits and event highlights — cut for the platform, with motion text, colour, sound and subtitles.",
+    includes: ["Reels & TikToks", "Ad videos", "YouTube editing", "Motion graphics", "Colour & sound", "Subtitles"],
+    href: "/work/video-editing",
+    cta: "See video work",
+  },
+  {
+    id: "ads",
+    number: "03",
+    title: "Meta Ads",
+    tagline: "Ad spend that works with purpose.",
+    body: "Facebook and Instagram campaigns from strategy to creative to optimisation — the right audience, the right message, and clear reporting on what your budget achieved.",
+    includes: ["Campaign strategy", "Audience targeting", "Ad creatives", "Pixel & tracking", "A/B testing", "Performance reports"],
     href: "/work/meta-ads",
     cta: "See our ads",
   },
   {
     id: "web",
-    number: "02",
+    number: "04",
     title: "Web Development",
-    body: "Fast, accessible websites and web apps — from business sites and landing pages to custom platforms.",
+    tagline: "Fast, modern websites that convert.",
+    body: "Business websites, landing pages, online stores and custom web apps — designed, built, launched and looked after by our team.",
+    includes: ["Business websites", "Landing pages", "E-commerce", "Web apps", "SEO-ready builds", "Maintenance"],
     href: "/work/websites",
     cta: "See our websites",
   },
+];
+
+export const serviceById = (id: ServiceId) => services.find((s) => s.id === id)!;
+
+/* ---------------------------------------------------------------- showreel */
+
+/**
+ * Optional showreel shown on the homepage and the video page.
+ * Use { type: "youtube", id: "VIDEO_ID" } or { type: "file", src: "/portfolio/videos/showreel.mp4", poster?: "…" }.
+ * null hides the section.
+ */
+export const showreel: VideoSource | null = null;
+
+/* ---------------------------------------------------------------- shared types */
+
+export type Aspect = "1:1" | "4:5" | "9:16" | "16:9";
+
+export type VideoSource = { type: "youtube"; id: string } | { type: "file"; src: string; poster?: string };
+
+/* ---------------------------------------------------------------- social media */
+
+export type SocialProject = {
+  slug: string;
+  client: string;
+  /** e.g. "Restaurant", "Retail", "Education" */
+  industry: string;
+  platforms: ("Facebook" | "Instagram" | "TikTok" | "LinkedIn" | "YouTube")[];
+  summary: string;
+  /** Up to ~6 post images in /public/portfolio/social (square or 4:5 works best). */
+  posts: { src: string; alt: string }[];
+  /** Link to the page you manage (optional). */
+  url: string;
+  results: { label: string; value: string }[];
+  isDemo: boolean;
+};
+
+export const socialProjects: SocialProject[] = [
   {
-    id: "academy",
-    number: "03",
-    title: "Lectures & Academy",
-    body: "Courses and lectures in technology and creative skills, with recordings so students can learn at their own pace.",
-    href: "/work/recordings",
-    cta: "See recordings",
+    slug: "sample-restaurant",
+    client: "Sample client",
+    industry: "Restaurant",
+    platforms: ["Facebook", "Instagram"],
+    summary: "Placeholder — replace with a page you manage: what you post, how often, and the look you built for them.",
+    posts: [],
+    url: "",
+    results: [],
+    isDemo: true,
   },
-] as const;
+  {
+    slug: "sample-retail",
+    client: "Sample client",
+    industry: "Retail",
+    platforms: ["Instagram", "TikTok"],
+    summary: "Placeholder — add post images to /public/portfolio/social and list them in `posts`.",
+    posts: [],
+    url: "",
+    results: [],
+    isDemo: true,
+  },
+];
+
+/* ---------------------------------------------------------------- video editing */
+
+export type VideoWork = {
+  slug: string;
+  title: string;
+  client: string;
+  /** e.g. "Reel", "Ad video", "YouTube", "Event highlight" */
+  kind: string;
+  aspect: Aspect;
+  source: VideoSource | null;
+  summary: string;
+  isDemo: boolean;
+};
+
+export const videoWorks: VideoWork[] = [
+  {
+    slug: "sample-reel",
+    title: "Product reel",
+    client: "Sample client",
+    kind: "Reel",
+    aspect: "9:16",
+    source: null,
+    summary: "Placeholder — add a YouTube id or an .mp4 in /public/portfolio/videos.",
+    isDemo: true,
+  },
+  {
+    slug: "sample-ad-video",
+    title: "Ad video",
+    client: "Sample client",
+    kind: "Ad video",
+    aspect: "9:16",
+    source: null,
+    summary: "Placeholder ad edit.",
+    isDemo: true,
+  },
+  {
+    slug: "sample-youtube",
+    title: "YouTube edit",
+    client: "Sample client",
+    kind: "YouTube",
+    aspect: "16:9",
+    source: null,
+    summary: "Placeholder long-form edit.",
+    isDemo: true,
+  },
+  {
+    slug: "sample-event",
+    title: "Event highlight",
+    client: "Sample client",
+    kind: "Event highlight",
+    aspect: "16:9",
+    source: null,
+    summary: "Placeholder highlight video.",
+    isDemo: true,
+  },
+];
 
 /* ---------------------------------------------------------------- meta ads */
 
-export type AdAspect = "1:1" | "4:5" | "9:16" | "16:9";
 export type AdPlatform = "Facebook" | "Instagram" | "Messenger" | "Reels" | "Stories";
 
 export type MetaAd = {
@@ -56,12 +203,11 @@ export type MetaAd = {
   /** e.g. "Awareness", "Traffic", "Engagement", "Leads", "Sales" */
   objective: string;
   platforms: AdPlatform[];
-  aspect: AdAspect;
+  aspect: Aspect;
   /** Image or video in /public/portfolio/ads. null → branded placeholder. */
   media: { type: "image"; src: string; alt: string } | { type: "video"; src: string; poster?: string; alt: string } | null;
-  /** Short description of the idea / what we did. */
   summary: string;
-  /** Real figures only (e.g. { label: "Reach", value: "48,200" }). Leave empty if you can't verify. */
+  /** Real figures only (e.g. { label: "Reach", value: "48,200" }). */
   results: { label: string; value: string }[];
   year?: number;
   isDemo: boolean;
@@ -69,8 +215,8 @@ export type MetaAd = {
 
 export const metaAds: MetaAd[] = [
   {
-    slug: "sample-course-launch",
-    title: "Course launch campaign",
+    slug: "sample-launch",
+    title: "Launch campaign",
     client: "Sample client",
     objective: "Leads",
     platforms: ["Facebook", "Instagram"],
@@ -81,8 +227,8 @@ export const metaAds: MetaAd[] = [
     isDemo: true,
   },
   {
-    slug: "sample-reel",
-    title: "Short-form video reel",
+    slug: "sample-reel-ad",
+    title: "Reel ad",
     client: "Sample client",
     objective: "Awareness",
     platforms: ["Instagram", "Reels"],
@@ -94,7 +240,7 @@ export const metaAds: MetaAd[] = [
   },
   {
     slug: "sample-offer-post",
-    title: "Seasonal offer post",
+    title: "Seasonal offer",
     client: "Sample client",
     objective: "Traffic",
     platforms: ["Facebook"],
@@ -124,9 +270,9 @@ export type WebsiteProject = {
   slug: string;
   name: string;
   client: string;
-  /** Public URL. Leave empty if the site is offline or private. */
+  /** Public URL. Leave empty if offline or private. */
   url: string;
-  /** Screenshot in /public/portfolio/websites (16:10 works best). null → placeholder. */
+  /** Screenshot in /public/portfolio/websites (16:10). null → placeholder. */
   image: { src: string; alt: string } | null;
   summary: string;
   services: string[];
@@ -142,8 +288,7 @@ export const websites: WebsiteProject[] = [
     client: "SIGIRI LABS (our own site)",
     url: "/",
     image: { src: "/images/1-1600.webp", alt: "The SIGIRI LABS lion gate opening scene" },
-    summary:
-      "A cinematic, scroll-driven website: every scene is an image sequence scrubbed by the scroll position, with a course explorer, lecturer profiles and an enquiry form.",
+    summary: "A cinematic, scroll-driven website: every scene is an image sequence scrubbed by the scroll position.",
     services: ["Design", "Development", "Motion"],
     stack: ["Next.js", "React", "GSAP", "Tailwind CSS"],
     year: 2026,
@@ -173,68 +318,10 @@ export const websites: WebsiteProject[] = [
   },
 ];
 
-/* ---------------------------------------------------------------- recordings */
+/* ---------------------------------------------------------------- testimonials */
 
-export type Recording = {
-  slug: string;
-  title: string;
-  /** Course or topic, used for filtering. */
-  topic: string;
-  lecturer: string;
-  /** e.g. "1h 12m" */
-  duration?: string;
-  /** ISO date, e.g. "2026-11-20" */
-  date?: string;
-  summary: string;
-  /**
-   * youtube: the video id (the part after v= ). Public or unlisted videos work.
-   * file:    an .mp4 in /public/portfolio/recordings.
-   * students: recording exists but is only shared with enrolled students — no player is shown.
-   * null:    placeholder.
-   */
-  source:
-    | { type: "youtube"; id: string }
-    | { type: "file"; src: string; poster?: string }
-    | { type: "students" }
-    | null;
-  isDemo: boolean;
-};
-
-export const recordings: Recording[] = [
-  {
-    slug: "sample-intro-ai",
-    title: "Introduction to Artificial Intelligence",
-    topic: "Artificial Intelligence",
-    lecturer: "To be confirmed",
-    summary: "Placeholder — add a YouTube id or an .mp4 file for a real lecture recording.",
-    source: null,
-    isDemo: true,
-  },
-  {
-    slug: "sample-web-basics",
-    title: "Web basics: HTML & CSS",
-    topic: "Web Technologies",
-    lecturer: "To be confirmed",
-    summary: "Placeholder recording.",
-    source: null,
-    isDemo: true,
-  },
-  {
-    slug: "sample-meta-ads-workshop",
-    title: "Workshop: planning a Meta ads campaign",
-    topic: "Digital Marketing",
-    lecturer: "To be confirmed",
-    summary: "Placeholder recording.",
-    source: null,
-    isDemo: true,
-  },
-  {
-    slug: "sample-students-only",
-    title: "Programming fundamentals — session 1",
-    topic: "Software Development",
-    lecturer: "To be confirmed",
-    summary: "Placeholder — example of a recording that is shared only with enrolled students.",
-    source: { type: "students" },
-    isDemo: true,
-  },
-];
+/**
+ * Real client quotes only, with their permission. The homepage section stays
+ * hidden while this list is empty.
+ */
+export const testimonials: { quote: string; name: string; role: string }[] = [];

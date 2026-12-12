@@ -5,7 +5,6 @@ export type Inquiry = {
   phone: string;
   interest: string;
   message: string;
-  course?: string;
 };
 
 export type InquiryErrors = Partial<Record<keyof Inquiry, string>>;

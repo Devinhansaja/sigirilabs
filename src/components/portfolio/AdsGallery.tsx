@@ -2,15 +2,10 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import type { AdAspect, MetaAd } from "@/config/portfolio";
+import type { MetaAd } from "@/config/portfolio";
 import { Chip, DemoBadge, MediaPlaceholder } from "./Placeholder";
+import { aspectClass } from "./VideoGallery";
 
-const aspectClass: Record<AdAspect, string> = {
-  "1:1": "aspect-square",
-  "4:5": "aspect-[4/5]",
-  "9:16": "aspect-[9/16]",
-  "16:9": "aspect-video",
-};
 
 export function AdsGallery({ ads }: { ads: MetaAd[] }) {
   const objectives = useMemo(() => ["All", ...Array.from(new Set(ads.map((a) => a.objective)))], [ads]);

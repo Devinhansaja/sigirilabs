@@ -17,8 +17,8 @@ export default function NotFound() {
         <Link href="/" className="btn btn-primary">
           Return to the Gate
         </Link>
-        <Link href="/courses" className="btn btn-ghost">
-          Explore Courses
+        <Link href="/services" className="btn btn-ghost">
+          Our Services
         </Link>
       </div>
     </section>

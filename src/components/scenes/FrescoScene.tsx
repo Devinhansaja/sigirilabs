@@ -12,13 +12,13 @@ import { SceneCopy } from "./SceneCopy";
 import { StaticScene } from "./StaticScene";
 
 const keywords = [
-  { n: "i", word: "Creativity", note: "Imagination as a discipline" },
-  { n: "ii", word: "Knowledge", note: "Depth before speed" },
-  { n: "iii", word: "Innovation", note: "Ideas made real" },
+  { n: "i", word: "Strategy", note: "Every post has a purpose" },
+  { n: "ii", word: "Creative", note: "Made to stop the scroll" },
+  { n: "iii", word: "Performance", note: "Measured, then improved" },
 ];
 
 const body =
-  "Great innovation begins with curiosity. Inspired by the artistic brilliance and timeless creativity of our heritage, we bring fresh perspectives to education, technology, and the digital world.";
+  "The painters of Sigiriya made art that still stops people 1,500 years later. We bring that same craft to your brand — content, video, ads and websites that people remember.";
 
 /**
  * SCENE 03 — OUR IDENTITY. The fresco wall enters on the left and turns from a
@@ -74,15 +74,15 @@ export function FrescoScene() {
     return (
       <StaticScene
         id="identity"
-        label="Our Identity"
+        label="Who we are"
         image={stills.frescoes}
         imageSide="left"
-        eyebrow="02 / Our Identity"
+        eyebrow="02 / Who We Are"
         title={
           <>
-            Rooted in Heritage.
+            Ancient Craft.
             <br />
-            Driven by Imagination.
+            Modern Brands.
           </>
         }
       >
@@ -100,12 +100,12 @@ export function FrescoScene() {
     <SceneContainer
       ref={track}
       id="identity-track"
-      label="Our Identity"
+      label="Who we are"
       length={t.length}
       overlap={t.overlap}
       anchors={[{ id: "identity", at: 0.16 }]}
     >
-      <div className="absolute inset-0 grain opacity-60" aria-hidden />
+      <div className="absolute inset-0 hidden grain opacity-60 lg:block" aria-hidden />
       <div
         className="blend absolute left-1/2 top-[calc(var(--nav-h)+28vw)] aspect-video w-[100vw] -translate-x-1/2 -translate-y-1/2 lg:left-[29vw] lg:top-1/2 lg:w-[62vw]"
         style={{ perspective: 1200 }}
@@ -125,8 +125,8 @@ export function FrescoScene() {
           <SceneCopy
             ref={copy}
             className="invisible"
-            eyebrow="02 / Our Identity"
-            lines={["Rooted in Heritage.", <em key="d" className="text-terracotta">Driven by Imagination.</em>]}
+            eyebrow="02 / Who We Are"
+            lines={["Ancient Craft.", <em key="d" className="text-terracotta">Modern Brands.</em>]}
             body={<p>{body}</p>}
           />
           <ul ref={words} className="invisible mt-8 grid grid-cols-3 gap-4 lg:mt-12 lg:gap-6" aria-label="Our values">

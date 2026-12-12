@@ -42,7 +42,10 @@ export function useSceneTimeline(
           trigger: track,
           start: "top top",
           end: "bottom bottom",
-          scrub: true,
+          // Desktop: Lenis already smooths the wheel, so lock to scroll exactly.
+          // Touch: native scrolling is steppy, so ease the playhead in over a short
+          // 0.35s catch-up — still scrubbed both ways, never autoplayed.
+          scrub: isMobile ? 0.35 : true,
           invalidateOnRefresh: true,
         },
       });

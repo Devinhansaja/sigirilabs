@@ -41,9 +41,9 @@ function Dust({ count }: { count: number }) {
     c.width = c.height = 64;
     const g = c.getContext("2d")!;
     const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grd.addColorStop(0, "rgba(184,140,81,1)");
-    grd.addColorStop(0.4, "rgba(184,140,81,.45)");
-    grd.addColorStop(1, "rgba(184,140,81,0)");
+    grd.addColorStop(0, "rgba(40,40,40,.9)");
+    grd.addColorStop(0.4, "rgba(40,40,40,.35)");
+    grd.addColorStop(1, "rgba(40,40,40,0)");
     g.fillStyle = grd;
     g.fillRect(0, 0, 64, 64);
     return new THREE.CanvasTexture(c);

@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 
 const orgJsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": "Organization",
   name: brand.name,
   url: brand.siteUrl,
   logo: `${brand.siteUrl}/brand/wordmark.png`,

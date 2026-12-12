@@ -2,9 +2,9 @@
 export function MediaPlaceholder({ label, className }: { label: string; className?: string }) {
   return (
     <div className={`absolute inset-0 grid place-items-center overflow-hidden bg-ivory ${className ?? ""}`}>
-      <svg aria-hidden className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path d="M14 100V42a36 36 0 0 1 72 0v58" fill="none" stroke="#B88C51" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <path d="M24 100V46a26 26 0 0 1 52 0v54" fill="none" stroke="#B88C51" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      <svg aria-hidden className="absolute inset-0 h-full w-full opacity-20" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M14 100V42a36 36 0 0 1 72 0v58" fill="none" stroke="#161616" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <path d="M24 100V46a26 26 0 0 1 52 0v54" fill="none" stroke="#161616" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className="relative px-6 text-center text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-gold-deep">{label}</span>
     </div>

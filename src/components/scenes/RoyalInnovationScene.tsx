@@ -9,12 +9,12 @@ import { reveal } from "@/components/engine/SceneTransition";
 import { useEngine } from "@/components/engine/AnimationEngine";
 import { timings } from "@/config/animation";
 import { stills } from "@/config/assets";
-import { courseCategories } from "@/config/courses";
+const webServices = ["Business Websites", "Landing Pages", "E-commerce Stores", "Web Apps", "SEO-Ready Builds", "Care & Maintenance"];
 import { SceneCopy, Arrow } from "./SceneCopy";
 import { StaticScene } from "./StaticScene";
 
 const body =
-  "The greatest minds of the past built extraordinary possibilities with the knowledge of their time. At SIGIRI LABS, we explore how modern technology can shape the possibilities of tomorrow.";
+  "Kings once built cities in the sky. We build websites — fast, modern and made to turn visitors into customers.";
 
 /** Laptop position in the frame (normalized), measured at the first and last frames. */
 const LAPTOP = { from: { x: 0.375, y: 0.45 }, to: { x: 0.48, y: 0.47 } };
@@ -22,11 +22,11 @@ const LAPTOP = { from: { x: 0.375, y: 0.45 }, to: { x: 0.48, y: 0.47 } };
 /** Floating symbols — placed in the empty space around the king, never over him. */
 const symbols: { x: number; y: number; content: string; kind: "code" | "chip" | "window" }[] = [
   { x: 0.12, y: 0.24, content: "</>", kind: "chip" },
-  { x: 0.18, y: 0.52, content: "fn learn(wisdom) {\n  return future;\n}", kind: "code" },
+  { x: 0.18, y: 0.52, content: "build(brand) {\n  return growth;\n}", kind: "code" },
   { x: 0.13, y: 0.78, content: "01 10 11", kind: "chip" },
-  { x: 0.83, y: 0.2, content: "AI", kind: "chip" },
+  { x: 0.83, y: 0.2, content: "SEO", kind: "chip" },
   { x: 0.86, y: 0.47, content: "ui", kind: "window" },
-  { x: 0.8, y: 0.76, content: "{ ideas: ∞ }", kind: "chip" },
+  { x: 0.8, y: 0.76, content: "{ fast: true }", kind: "chip" },
 ];
 
 /**
@@ -108,8 +108,8 @@ export function RoyalInnovationScene() {
   );
 
   const categoryList = (
-    <ul ref={cats} aria-label="Example learning areas" className="invisible grid grid-cols-3 gap-x-6 gap-y-1 text-[0.8rem] text-ink">
-      {courseCategories.map((c, i) => (
+    <ul ref={cats} aria-label="What we build" className="invisible grid grid-cols-3 gap-x-6 gap-y-1 text-[0.8rem] text-ink">
+      {webServices.map((c, i) => (
         <li key={c} className="flex items-baseline gap-2 border-t border-line py-1.5">
           <span className="text-[0.6rem] font-semibold tracking-[0.2em] text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
           {c}
@@ -122,25 +122,24 @@ export function RoyalInnovationScene() {
     return (
       <StaticScene
         id="innovation"
-        label="Technology and innovation"
+        label="Web development"
         image={stills.king}
-        eyebrow="04 / Technology & Innovation"
+        eyebrow="04 / Web Development"
         title={
           <>
-            Timeless Wisdom.
+            Timeless Craft.
             <br />
-            Modern Possibilities.
+            Modern Websites.
           </>
         }
       >
         <p className="lede">{body}</p>
         <ul className="mt-6 grid grid-cols-2 gap-2 text-sm">
-          {courseCategories.map((c) => (
+          {webServices.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-stone">Example learning areas — subject to confirmation.</p>
-      </StaticScene>
+              </StaticScene>
     );
   }
 
@@ -148,7 +147,7 @@ export function RoyalInnovationScene() {
     <SceneContainer
       ref={track}
       id="innovation-track"
-      label="Technology and innovation"
+      label="Web development"
       length={t.length}
       overlap={t.overlap}
       anchors={[{ id: "innovation", at: 0.14 }]}
@@ -172,7 +171,7 @@ export function RoyalInnovationScene() {
               y1={LAPTOP.from.y * 100}
               x2={s.x * 100}
               y2={s.y * 100}
-              stroke="#B88C51"
+              stroke="#161616"
               strokeWidth="0.6"
               strokeOpacity="0.55"
               pathLength={1}
@@ -224,19 +223,19 @@ export function RoyalInnovationScene() {
         <SceneCopy
           ref={copy}
           className="interactive invisible max-w-[40rem] lg:max-w-[40vw]"
-          eyebrow="04 / Technology & Innovation"
-          lines={["Timeless Wisdom.", <em key="m" className="text-maroon">Modern Possibilities.</em>]}
+          eyebrow="04 / Web Development"
+          lines={["Timeless Craft.", <em key="m" className="text-maroon">Modern Websites.</em>]}
           body={<p className="hidden sm:block">{body}</p>}
         >
-          <Link href="/technology" className="btn btn-ghost">
-            Explore Technology <Arrow />
+          <Link href="/work/websites" className="btn btn-ghost">
+            See Our Websites <Arrow />
           </Link>
         </SceneCopy>
       </div>
-      {/* Example learning areas, set beneath the throne (desktop) */}
+      {/* Web services, set beneath the throne (desktop) */}
       <div className="pointer-events-none absolute bottom-[6svh] right-[9vw] hidden w-[36vw] lg:block">{categoryList}</div>
       <p className="sr-only">
-        Example learning areas (subject to confirmation): {courseCategories.join(", ")}.
+        What we build: {webServices.join(", ")}.
       </p>
     </SceneContainer>
   );

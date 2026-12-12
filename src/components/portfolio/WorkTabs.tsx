@@ -4,17 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  { label: "Overview", href: "/work" },
+  { label: "All Work", href: "/work" },
+  { label: "Social Media", href: "/work/social-media" },
+  { label: "Video Editing", href: "/work/video-editing" },
   { label: "Meta Ads", href: "/work/meta-ads" },
   { label: "Websites", href: "/work/websites" },
-  { label: "Recordings", href: "/work/recordings" },
 ];
 
 /** Sub-navigation shared by every /work page. */
 export function WorkTabs() {
   const path = usePathname();
   return (
-    <nav aria-label="Our work" className="sticky top-[var(--nav-h)] z-30 border-b border-line bg-paper/95 backdrop-blur">
+    <nav aria-label="Our work" className="sticky top-[var(--nav-h)] z-30 border-b border-line bg-paper/95 lg:backdrop-blur">
       <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {tabs.map((t) => {
           const active = path === t.href;

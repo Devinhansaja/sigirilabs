@@ -4,18 +4,19 @@ import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { stills } from "@/config/assets";
 import { hotspots } from "@/config/hotspots";
+import { services } from "@/config/portfolio";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "SIGIRI LABS connects knowledge, creativity and modern technology — inspired by the timeless ingenuity of Sri Lanka — to empower the next generation of innovators.",
+    "SIGIRI LABS is a Sri Lankan digital studio for social media handling, video editing, Meta ads and web development — ancient craft for modern brands.",
   alternates: { canonical: "/about" },
 };
 
 const values = [
-  { title: "Creativity", text: "We treat imagination as a discipline — something that can be practised, shared and grown." },
-  { title: "Knowledge", text: "Depth before speed: strong foundations make every new technology easier to learn." },
-  { title: "Innovation", text: "Ideas become valuable when they are made real. We learn by building." },
+  { title: "Strategy", text: "Every post, video and ad starts from a plan — who it is for, and what it should achieve." },
+  { title: "Creative", text: "Work made to stop the scroll, crafted with the care of the people who painted Sigiriya." },
+  { title: "Performance", text: "We measure what we make, learn from it, and make the next piece better." },
 ];
 
 export default function AboutPage() {
@@ -25,15 +26,15 @@ export default function AboutPage() {
         eyebrow="About SIGIRI LABS"
         title={
           <>
-            Ancient Intelligence.
+            Ancient Craft.
             <br />
-            <em className="text-maroon">Future Innovation.</em>
+            <em className="text-maroon">Modern Brands.</em>
           </>
         }
         intro={
           <p>
-            Inspired by the timeless ingenuity of Sri Lanka, SIGIRI LABS connects knowledge, creativity, and modern technology to empower the
-            next generation of innovators.
+            SIGIRI LABS is a Sri Lankan digital studio. We handle social media, edit videos, run Meta ads and build websites — one team for
+            everything your brand does online.
           </p>
         }
         image={stills.rock}
@@ -44,13 +45,13 @@ export default function AboutPage() {
           <Image src={stills.frescoes.src} alt={stills.frescoes.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-contain" />
         </div>
         <div>
-          <p className="eyebrow">Our identity</p>
+          <p className="eyebrow">Who we are</p>
           <h2 id="identity" className="mt-4 font-display text-5xl">
-            Rooted in Heritage. <em className="text-terracotta">Driven by Imagination.</em>
+            Rooted in Heritage. <em className="text-terracotta">Built for Today.</em>
           </h2>
           <p className="lede mt-6">
-            Great innovation begins with curiosity. Inspired by the artistic brilliance and timeless creativity of our heritage, we bring fresh
-            perspectives to education, technology, and the digital world.
+            The fortress of Sigiriya was built with vision, patience and extraordinary craft. We named our studio after it because that is how
+            we want to build brands: thoughtfully, beautifully, and to last.
           </p>
           <ul className="mt-10 grid gap-6 sm:grid-cols-3">
             {values.map((v) => (
@@ -65,9 +66,9 @@ export default function AboutPage() {
 
       <section className="bg-ivory py-24" aria-labelledby="why">
         <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow">The SIGIRI LABS advantage</p>
+          <p className="eyebrow">Why SIGIRI LABS</p>
           <h2 id="why" className="mt-4 font-display text-5xl">
-            Built beyond expectations
+            Built like a fortress
           </h2>
           <ol className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {hotspots.map((h) => (
@@ -78,20 +79,31 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-16 text-center font-display text-4xl uppercase">
-            We don&apos;t just teach. <em className="text-maroon">We inspire what&apos;s next.</em>
-          </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-24 text-center">
-        <h2 className="font-display text-4xl">Begin your journey</h2>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/courses" className="btn btn-primary">
-            Explore Courses
+      <section className="mx-auto max-w-7xl px-6 py-24" aria-labelledby="what">
+        <p className="eyebrow">What we do</p>
+        <h2 id="what" className="mt-4 font-display text-5xl">
+          Four crafts. <em className="text-maroon">One studio.</em>
+        </h2>
+        <ul className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s) => (
+            <li key={s.id} className="bg-paper">
+              <Link href={s.href} className="group block h-full p-8 hover:bg-ivory">
+                <span className="font-display text-4xl text-gold">{s.number}</span>
+                <h3 className="mt-3 font-display text-2xl group-hover:text-maroon">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">{s.tagline}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-16 flex flex-wrap justify-center gap-3">
+          <Link href="/services" className="btn btn-primary">
+            Our Services
           </Link>
-          <Link href="/contact" className="btn btn-ghost">
-            Talk to Our Team
+          <Link href="/contact#inquiry" className="btn btn-ghost">
+            Start a Project
           </Link>
         </div>
       </section>

@@ -198,10 +198,10 @@ export function SummitHotspotScene() {
           id="advantage"
           label="Why choose SIGIRI LABS"
           image={stills.summit}
-          eyebrow="03 / The SIGIRI LABS Advantage"
-          title="Built Beyond Expectations"
+          eyebrow="03 / Why SIGIRI LABS"
+          title="Built Like a Fortress"
         >
-          <p className="lede">We don&apos;t just teach. We inspire what&apos;s next.</p>
+          <p className="lede">We don&apos;t just post. We build what&apos;s next.</p>
         </StaticScene>
         <div className="mx-auto max-w-7xl px-6 pb-24">{list}</div>
       </>
@@ -215,7 +215,7 @@ export function SummitHotspotScene() {
       <SceneContainer
         ref={track}
         id="advantage-track"
-        label="Why choose SIGIRI LABS — the SIGIRI LABS advantage"
+        label="Why SIGIRI LABS"
         length={t.length}
         overlap={t.overlap}
         anchors={[{ id: "advantage", at: 0.1 }]}
@@ -230,12 +230,12 @@ export function SummitHotspotScene() {
           {/* Fine architectural blueprint lines */}
           <svg ref={blueprint} aria-hidden className="invisible absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100">
             {[18, 50, 82].map((x) => (
-              <line key={`v${x}`} data-bp x1={x} y1="6" x2={x} y2="94" stroke="#B88C51" strokeOpacity=".35" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
+              <line key={`v${x}`} data-bp x1={x} y1="6" x2={x} y2="94" stroke="#161616" strokeOpacity=".35" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
             ))}
             {[22, 78].map((y) => (
-              <line key={`h${y}`} data-bp x1="4" y1={y} x2="96" y2={y} stroke="#B88C51" strokeOpacity=".3" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
+              <line key={`h${y}`} data-bp x1="4" y1={y} x2="96" y2={y} stroke="#161616" strokeOpacity=".3" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
             ))}
-            <circle data-bp cx="50" cy="52" r="30" fill="none" stroke="#B88C51" strokeOpacity=".25" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
+            <circle data-bp cx="50" cy="52" r="30" fill="none" stroke="#161616" strokeOpacity=".25" strokeWidth=".08" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
           </svg>
 
           {/* The summit model, always centred */}
@@ -277,7 +277,7 @@ export function SummitHotspotScene() {
                     aria-hidden
                     className={`relative grid place-items-center rounded-full border border-gold transition-all duration-500 ${
                       active === i
-                        ? "h-8 w-8 border-2 border-paper bg-gold text-[0.62rem] font-bold text-paper shadow-[0_0_0_5px_rgba(184,140,81,.45),0_0_34px_6px_rgba(184,140,81,.75)]"
+                        ? "h-8 w-8 border-2 border-paper bg-gold text-[0.62rem] font-bold text-paper shadow-[0_0_0_5px_rgba(40,40,40,.35),0_0_34px_6px_rgba(184,140,81,.75)]"
                         : isActive
                           ? "h-7 w-7 border-2 border-paper bg-gold text-[0.6rem] font-bold text-paper shadow-[0_4px_14px_rgba(28,28,28,.35)]"
                           : "h-4 w-4 border-2 border-paper bg-gold/90 shadow-[0_2px_8px_rgba(28,28,28,.35)]"
@@ -298,17 +298,17 @@ export function SummitHotspotScene() {
           {/* Heading */}
           <div ref={heading} className="invisible absolute inset-x-0 top-[calc(var(--nav-h)+2svh)] px-6 text-center">
             <p data-eyebrow className="eyebrow mb-4">
-              03 / The SIGIRI LABS Advantage
+              03 / Why SIGIRI LABS
             </p>
             <RevealLines
-              lines={["Built Beyond Expectations"]}
+              lines={["Built Like a Fortress"]}
               className="font-display text-[clamp(2.1rem,1.2rem+3.4vw,4.8rem)] uppercase tracking-[0.02em]"
             />
           </div>
 
           {/* Connector + floating editorial label */}
           <svg aria-hidden className="absolute inset-0 hidden h-full w-full lg:block" style={{ filter: "drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)" }}>
-            <path ref={connector} fill="none" stroke="#B88C51" strokeWidth="1.5" />
+            <path ref={connector} fill="none" stroke="#161616" strokeWidth="1.5" />
           </svg>
           <div
             ref={panel}
@@ -364,7 +364,7 @@ export function SummitHotspotScene() {
               phase === "overview" ? "opacity-100" : "opacity-0"
             }`}
           >
-            Six foundations · One summit
+            Six reasons · One team
           </p>
 
           {/* Final statement */}
@@ -372,7 +372,7 @@ export function SummitHotspotScene() {
             <div>
               <RevealLines
                 as="p"
-                lines={["We don’t just teach.", <em key="i" className="text-maroon">We inspire what’s next.</em>]}
+                lines={["We don’t just post.", <em key="i" className="text-maroon">We build what’s next.</em>]}
                 className="font-display text-[clamp(2.4rem,1.2rem+5vw,6.4rem)] uppercase"
               />
               <span data-rule aria-hidden className="mx-auto mt-8 block h-px w-28 bg-gold" />

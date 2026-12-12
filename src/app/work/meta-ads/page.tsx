@@ -44,7 +44,7 @@ export default function MetaAdsPage() {
       <section className="bg-ivory py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 lg:flex-row lg:items-center">
           <h2 className="font-display text-4xl">Want a campaign like this?</h2>
-          <Link href="/contact?interest=Social%20Media%20%26%20Meta%20Ads#inquiry" className="btn btn-primary">
+          <Link href="/contact?interest=Meta%20Ads#inquiry" className="btn btn-primary">
             Talk to us about ads
           </Link>
         </div>

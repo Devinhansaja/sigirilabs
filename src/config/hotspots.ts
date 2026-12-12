@@ -1,5 +1,5 @@
 /**
- * "Why choose SIGIRI LABS" hotspots on the Sigiriya Summit sequence.
+ * "Why SIGIRI LABS" hotspots on the Sigiriya Summit sequence.
  *
  * Positions are NORMALIZED to the video frame (0–1 of width/height) and keyed by
  * frame index, then linearly interpolated for the frame currently on screen.
@@ -24,8 +24,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "expert-led",
     number: "01",
-    title: "Expert-Led Learning",
-    body: "Learn through structured guidance from experienced educators and professionals.",
+    title: "Strategy First",
+    body: "Every post, video and ad starts from a plan built around your goals and your audience.",
     area: "Royal palace terraces",
     side: "left",
     keyframes: [
@@ -36,8 +36,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "practical",
     number: "02",
-    title: "Practical Experience",
-    body: "Develop applicable skills through practical learning and projects.",
+    title: "In-House Creative",
+    body: "Design, copy and video editing done by one team, so everything looks and sounds like your brand.",
     area: "Summit stairway",
     side: "left",
     keyframes: [
@@ -48,8 +48,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "innovative-technology",
     number: "03",
-    title: "Innovative Technology",
-    body: "Explore modern technologies and emerging digital opportunities.",
+    title: "Performance-Focused Ads",
+    body: "Meta campaigns set up with proper tracking and optimised on real results — not guesswork.",
     area: "Upper courtyards",
     side: "right",
     keyframes: [
@@ -60,8 +60,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "industry-focused",
     number: "04",
-    title: "Industry-Focused Learning",
-    body: "Build relevant knowledge for evolving professional environments.",
+    title: "Fast, Modern Websites",
+    body: "Websites built to load quickly, look great on mobile and turn visitors into enquiries.",
     area: "Rock-cut cistern",
     side: "right",
     keyframes: [
@@ -72,8 +72,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "continuous-guidance",
     number: "05",
-    title: "Continuous Guidance",
-    body: "Receive support throughout the learning journey.",
+    title: "One Team, Every Channel",
+    body: "Social, video, ads and web under one roof — one contact, one plan, no hand-offs.",
     area: "Lower garden terrace",
     side: "right",
     keyframes: [
@@ -84,8 +84,8 @@ export const hotspots: Hotspot[] = [
   {
     id: "future-ready",
     number: "06",
-    title: "Future-Ready Skills",
-    body: "Develop confidence, creativity, and adaptability for tomorrow.",
+    title: "Clear Reporting",
+    body: "Simple monthly reports that show what we did, what worked and what we'll do next.",
     area: "Eastern gardens",
     side: "right",
     keyframes: [

@@ -7,28 +7,23 @@ export const brand = {
   tagline: "Ancient Intelligence. Future Innovation.",
   preloaderLine: "Where Heritage Meets the Future",
   description:
-    "SIGIRI LABS is a social media, Meta ads and web development studio — and an academy that teaches the same skills. Inspired by the timeless ingenuity of Sri Lanka.",
+    "SIGIRI LABS is a Sri Lankan digital studio for social media handling, video editing, Meta ads and web development — ancient craft for modern brands.",
   /** Set NEXT_PUBLIC_SITE_URL in production (e.g. https://sigirilabs.lk). Used for canonical URLs, sitemap and Open Graph. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   colors: {
     white: "#FFFFFF",
-    ivory: "#F8F5EF",
-    ink: "#1C1C1C",
-    stone: "#77736D",
-    gold: "#B88C51",
-    terracotta: "#A65332",
-    forest: "#344C3A",
-    sand: "#D4B898",
-    maroon: "#692B27",
+    limestone: "#F4F3F0",
+    ink: "#121212",
+    stone: "#5E5E5E",
+    red: "#B3261E",
   },
 } as const;
 
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Our Work", href: "/work" },
-  { label: "Technology", href: "/technology" },
-  { label: "Lecturers", href: "/lecturers" },
-  { label: "Courses", href: "/courses" },
+  { label: "Why Us", href: "/#advantage" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -11,7 +11,7 @@ type Status =
   | { kind: "not_configured" }
   | { kind: "error"; message: string };
 
-const empty: Inquiry = { fullName: "", email: "", phone: "", interest: "", message: "", course: "" };
+const empty: Inquiry = { fullName: "", email: "", phone: "", interest: "", message: "" };
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -37,19 +37,16 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   const uid = useId();
   const wa = whatsappLink();
 
-  // Pre-fill from links such as /contact?interest=Web%20Technologies&course=...
+  // Pre-fill from links such as /contact?interest=Meta%20Ads
   // (read after hydration so server and client markup match).
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const interest = p.get("interest");
-    const course = p.get("course");
-    if (interest || course) {
+    if (interest && contact.interests.includes(interest)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL (external state) after hydration
       setValues((v) => ({
         ...v,
-        interest: interest && contact.interests.includes(interest) ? interest : v.interest,
-        course: course ?? "",
-        message: course && !v.message ? `I would like to know more about the course: ${course.replace(/-/g, " ")}.` : v.message,
+        interest,
       }));
     }
   }, []);

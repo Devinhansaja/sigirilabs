@@ -21,14 +21,11 @@ export const contact = {
   ] as { label: string; href: string }[],
   /** Options offered in the inquiry form "Area of interest" field. */
   interests: [
-    "Social Media & Meta Ads",
+    "Social Media Handling",
+    "Video Editing",
+    "Meta Ads",
     "Web Development",
-    "Artificial Intelligence",
-    "Software Development",
-    "Web Technologies",
-    "Digital Innovation",
-    "Creative Technologies",
-    "Practical Skills",
+    "Full package",
     "General inquiry",
   ],
 };

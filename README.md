@@ -1,5 +1,7 @@
 # SIGIRI LABS — cinematic website
 
+SIGIRI LABS is a digital studio: social media handling, video editing, Meta ads and web development. The site uses an ancient monochrome theme (black on white, with a small fresco-red accent).
+
 A scroll-driven, scrubbed website (scrolling down plays a scene forward; scrolling up plays it backward) for SIGIRI LABS. It is built with Next.js 16 (App Router), React 19, TypeScript, Tailwind v4, GSAP + ScrollTrigger, Lenis, canvas-rendered WebP image sequences, Framer Motion for secondary UI, and a small React Three Fiber particle layer.
 
 ---
@@ -64,7 +66,7 @@ npm run build
 npm start
 ```
 
-All pages are statically generated (courses and lecturers through `generateStaticParams`). Only `/api/inquiry` is dynamic.
+All pages are statically generated. Only `/api/inquiry` is dynamic.
 
 ## 5. Deployment
 
@@ -89,8 +91,7 @@ When `INQUIRY_WEBHOOK_URL` is not set, the form **does not pretend to succeed**.
 |---|---|
 | `src/config/brand.ts` | Name, taglines, navigation |
 | `src/config/contact.ts` | Email, phone, address, socials, WhatsApp, enquiry interests (all empty until confirmed) |
-| `src/config/courses.ts` | Courses and categories (**demo data**: fees, durations and schedules are "To be confirmed") |
-| `src/config/lecturers.ts` | Lecturers (**demo placeholders**: excluded from the sitemap and marked noindex) |
+| `src/config/portfolio.ts` | The 4 services, showreel, portfolio items and testimonials (see below) |
 | `src/config/hotspots.ts` | The 6 summit hotspots: copy plus their positions at key frames |
 | `src/config/animation.ts` | Scroll length of each scene and its phase timings (0–1 of the scene's scroll) |
 | `src/config/scenes.ts` | Chapter labels in the side progress indicator |
@@ -98,27 +99,29 @@ When `INQUIRY_WEBHOOK_URL` is not set, the form **does not pretend to succeed**.
 
 ### Portfolio (`src/config/portfolio.ts`)
 
-The `/work` pages (Overview, Meta Ads, Websites, Recordings) read everything from this one file:
+The homepage Services and Work sections, `/services` and the `/work` pages (Social Media, Video Editing, Meta Ads, Websites) read everything from this one file:
 
 - **Meta ads:** put the creative in `public/portfolio/ads/` and set `media` to `{ type: "image", src: "/portfolio/ads/file.webp", alt: "…" }` or `{ type: "video", src: "/portfolio/ads/file.mp4", alt: "…" }`. Set `aspect` to `1:1`, `4:5`, `9:16` or `16:9`. Only fill `results` with figures you can show from Ads Manager.
 - **Websites:** put a screenshot (16:10, about 1600 px wide) in `public/portfolio/websites/` and fill in `url`, `services` and `stack`.
-- **Recordings:** use `{ type: "youtube", id: "VIDEO_ID" }` for a public or unlisted YouTube video. The player only loads after a click, from youtube-nocookie.com. You can also use `{ type: "file", src: "/portfolio/recordings/file.mp4" }`, or `{ type: "students" }` for a session shared only with enrolled students (no player is shown).
+- **Social media:** put post images in `public/portfolio/social/` and list them in `posts` (up to 6 show).
+- **Video editing:** use `{ type: "youtube", id: "VIDEO_ID" }` (the player loads only after a click, from youtube-nocookie.com) or `{ type: "file", src: "/portfolio/videos/file.mp4" }`. Set `showreel` the same way to show a showreel on the homepage.
+- **Testimonials:** add real client quotes (with permission) to `testimonials`. The section stays hidden while the list is empty.
 
-Set `isDemo: false` on a course or lecturer once its details are real. That removes the demo notices and enables its structured data and indexing.
+Set `isDemo: false` on an item once it is real; that removes its "Sample" badge.
 
 ## 7. Architecture notes
 
-- **Scenes** (`src/components/scenes/`): Lion Gate → Sigiriya rock (one shared track), Fresco, Summit hotspots, Royal Innovator, Academy, Support/Contact.
+- **Scenes** (`src/components/scenes/`): Lion Gate → Sigiriya rock (one shared track), Fresco, Summit hotspots (Why us), Royal Innovator (Web development), then Services, Work and Contact.
 - **Pinning** uses CSS `position: sticky` stages inside tall tracks, not ScrollTrigger pin-spacers. Consecutive scenes overlap by `0.7 × 100vh`, so one scene fades out while the next fades in. Each scene's timeline is normalized to 0–1 and scrubbed by ScrollTrigger (`scrub: true`), so everything reverses on scroll-up.
 - **`ScrollSequence`** draws frames to a canvas (DPR capped at 2). It loads frames coarse-to-fine around the current frame, draws the nearest loaded frame while others arrive, frees memory when off-screen, and falls back to MP4 seeking and then to a poster.
-- **Mobile**: separate layouts and timings through `gsap.matchMedia`, smaller frame tiers, no particle layer.
+- **Mobile**: separate layouts and timings through `gsap.matchMedia`, the 960px frame tier, every 2nd frame, canvas DPR 1.5, a short scrub catch-up (0.35s) for smoother touch scrolling, no backdrop blur and no particle layer.
 - **Reduced motion** (`prefers-reduced-motion`): Lenis is off and every scene renders a static poster layout with all of its content.
 
 ## 8. Honest limitations
 
 - The clips are **AI-generated video**. There is some camera drift and inconsistency:
   - Lion Gate frames 145–191 are unused because the camera drifts.
-  - The two classroom clips have different casts, so they are joined with a deliberate cut, not a morph.
+  - The classroom clips are no longer used on the site (the academy was removed); their generated frames are still in `public/sequences` and can be deleted.
 - **No real 3D geometry.** The rock "rotation", king and fresco are pre-rendered video frames. The only real-time WebGL is the gold-dust particle field in the Summit scene (desktop only).
-- Lecturers, course fees, schedules, accreditation and contact details are **placeholders**. Nothing on the site claims otherwise.
+- Portfolio items, contact details and testimonials are **placeholders or empty** until you add real ones. Nothing on the site claims otherwise.
 - The reduced-motion layout was built and type-checked but has not been reviewed visually in a browser that emulates the setting. Check it once with your OS "reduce motion" option turned on.

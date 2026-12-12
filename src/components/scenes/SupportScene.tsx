@@ -77,18 +77,18 @@ export function SupportScene() {
         <div className="min-w-0 px-6 pb-24 pt-4 lg:px-[5vw] lg:pb-32 lg:pt-[22vh]">
           <SceneCopy
             ref={copy}
-            eyebrow="06 / Your Journey Starts Here"
+            eyebrow="07 / Let’s Work Together"
             headingId="contact-heading"
-            lines={["Your Future", <em key="b" className="text-maroon">Begins Here.</em>]}
+            lines={["Your Brand’s Next", <em key="b" className="text-maroon">Chapter Starts Here.</em>]}
             body={
               <p>
-                Have a question about your learning journey? Explore your options, connect with our team, and discover your next step with
-                SIGIRI LABS.
+                Tell us about your brand — whether you need your pages handled, videos edited, ads running or a new website, we&apos;ll
+                put together the right plan.
               </p>
             }
           >
-            <Link href="/courses" className="btn btn-primary">
-              Explore Courses <Arrow />
+            <Link href="/services" className="btn btn-primary">
+              Our Services <Arrow />
             </Link>
             {wa ? (
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
@@ -100,13 +100,13 @@ export function SupportScene() {
               </button>
             )}
             <button type="button" onClick={talk} className="btn btn-ghost">
-              Get Started
+              Get a Quote
             </button>
           </SceneCopy>
 
           <div id="inquiry" className="mt-20 scroll-mt-28 border-t border-line pt-12">
-            <h3 className="font-display text-3xl">Send an inquiry</h3>
-            <p className="mt-2 text-sm text-stone">Tell us what you would like to learn — we&apos;ll help you find your next step.</p>
+            <h3 className="font-display text-3xl">Start a project</h3>
+            <p className="mt-2 text-sm text-stone">Tell us what you need — we&apos;ll reply with a plan and a quote.</p>
             <div className="mt-10">
               <ContactForm />
             </div>
